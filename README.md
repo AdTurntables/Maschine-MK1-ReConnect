@@ -2,10 +2,14 @@
 
 ## MK1-Re:Connect
 
-**Use the Native Instruments Maschine (MK1) controller without drivers as a freely assignable USB-MIDI controller:
-on iPad, Mac, Windows and probably Linux and Android. The two displays show what you play, a small step sequencer
-is built in, and with Re:Edit MK1, a graphical editor, you decide what every pad, button and knob sends. The
-assignment is stored in the MK1 itself.**
+**The Maschine MK1 now has its own built-in step sequencer.** Program beats right on the device: 16 tracks,
+16 steps, 8 patterns, tempo and swing on the knobs, everything shown on the two displays. No Maschine software and no
+sequencer app needed: plug the MK1 into an iPad, a Mac or a PC and it plays its patterns as MIDI notes into any app
+that makes sound from MIDI (drum app, synth, DAW).
+
+**On top of that, the MK1 becomes a driver-free, freely assignable USB-MIDI controller** (iPad, Mac, Windows and
+probably Linux and Android). With Re:Edit MK1, a graphical editor, you decide what every pad, button and knob sends.
+The assignment is stored in the MK1 itself.
 
 | Device | Status |
 |---|---|
@@ -20,6 +24,29 @@ assignment is stored in the MK1 itself.**
 > **Private hobby project with no commercial background. Not a product of Native Instruments.
 > Use at your own risk, without any warranty.** Current version: **1.0 Beta 1**, a public test run.
 
+## New: the built-in step sequencer
+The original MK1 was only a remote control for NI's Maschine software: without it, it could do nothing. With
+Re:Connect MK1 the sequencer runs **inside the MK1**. It sends notes to whatever you plug it into (for example a
+drum app on the iPad, a DAW, or a hardware synth via a USB host), and it keeps running while you switch back to controller mode.
+
+| What | How |
+|---|---|
+| Switch sequencer ↔ controller | **SHIFT + STEP** |
+| Set steps | pads 1–16 = steps 1–16 of the selected track (on/off) |
+| Select a track (16 tracks = 16 pads/sounds) | **SELECT + pad**, or STEP < / STEP > |
+| Clear a track · mute a track | **ERASE + pad** · **MUTE + pad** |
+| 8 patterns | **Group A–H** (while playing: change at the end of the bar) |
+| Start/stop · from step 1 | **PLAY** · **RESTART** |
+| Tempo · swing | Tempo knob 40–250 BPM · Swing knob 0–50 % |
+| Sync | follows MIDI clock from your app (start/stop/continue); without clock it runs on its own |
+
+Track *n* plays note 35 + *n* on channel 1, exactly like pad *n*, so any drum app with the usual layout (note 36 =
+first pad) works straight away. The pads show the steps of the track, the running step lights up brightly, the
+Group buttons show the pattern. The left display shows pattern, track, note, tempo, swing and PLAY/STOP; the right
+display shows the 16 steps with a running marker.
+
+Tested on the device and on the iPad. Patterns live in the MK1's working memory: they are gone when you unplug it.
+
 ![Re:Edit MK1, the editor for the Maschine MK1 (German and English, switch at the top right)](grafik/reedit_mk1_en.png)
 
 ## Why this project?
@@ -32,6 +59,7 @@ After the Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2
 ([F1-Re:Connect](https://github.com/AdTurntables/F1-ReConnect)), the Maschine MK1 is the third device.
 
 ## What the MK1 can do with Re:Connect MK1
+- **Built-in step sequencer** (see above), without Maschine software or a sequencer app
 - Standard USB-MIDI (class compliant), no drivers needed. Name: "Maschine MK1"
 - 16 pads with velocity, 41 buttons, 8 knobs plus Volume, Tempo and Swing (endless, relative or absolute)
 - Every control freely assignable with Re:Edit MK1: note, CC or program change, channel 1–16, momentary or toggle;
@@ -39,8 +67,6 @@ After the Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2
 - LEDs: buttons light while pressed, pads with their velocity; your software can set every LED via MIDI
 - Both displays work on their own: last pad, note and velocity, last button, Volume/Tempo/Swing, the last MIDI message
   from your software, K1–K8 as bars
-- Step sequencer (SHIFT + STEP): 16 tracks × 16 steps, 8 patterns (Group A–H), tempo and swing on the knobs, follows
-  MIDI clock
 - Start screen "Maschine | Re:Connect" when plugged in
 - The firmware is completely new and our own (C for the 8051 in the MK1's Cypress FX2LP). It contains no code from
   Native Instruments.
@@ -149,10 +175,14 @@ trademarks of Native Instruments. This project is not affiliated with Native Ins
 <a id="deutsch"></a>
 ## Deutsch
 
-**Den Native Instruments Maschine (MK1) Controller ohne Treiber als frei belegbaren USB-MIDI-Controller nutzen:
-am iPad, Mac, unter Windows und wahrscheinlich Linux und Android. Die beiden Displays zeigen, was du spielst, ein
-kleiner Step-Sequencer ist eingebaut, und mit Re:Edit MK1, einem grafischen Editor, bestimmst du, was jedes Pad,
-jede Taste und jeder Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.**
+**Die Maschine MK1 hat jetzt einen eigenen, eingebauten Step-Sequencer.** Beats direkt am Gerät programmieren:
+16 Spuren, 16 Schritte, 8 Patterns, Tempo und Swing an den Reglern, alles auf den beiden Displays. Ohne
+Maschine-Software und ohne Sequencer-App: an iPad, Mac oder PC angesteckt spielt die MK1 ihre Patterns als MIDI-Noten
+in jede App, die aus MIDI Klang macht (Drum-App, Synth, DAW).
+
+**Dazu wird die MK1 ein treiberloser, frei belegbarer USB-MIDI-Controller** (iPad, Mac, Windows und wahrscheinlich
+Linux und Android). Mit Re:Edit MK1, einem grafischen Editor, bestimmst du, was jedes Pad, jede Taste und jeder
+Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.
 
 | Gerät | Stand |
 |---|---|
@@ -164,6 +194,30 @@ jede Taste und jeder Regler sendet. Die Belegung wird in der MK1 selbst gespeich
 
 > **Privates Hobbyprojekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments.
 > Benutzung auf eigene Gefahr, ohne jede Gewährleistung.** Aktuelle Version: **1.0 Beta 1**, ein öffentlicher Testlauf.
+
+### Neu: der eingebaute Step-Sequencer
+Die originale MK1 war nur eine Fernbedienung für NIs Maschine-Software: ohne sie konnte sie nichts. Mit
+Re:Connect MK1 läuft der Sequencer **in der MK1 selbst**. Er schickt die Noten an das, woran du sie ansteckst (zum
+Beispiel eine Drum-App am iPad, eine DAW oder einen Hardware-Synth über einen USB-Host), und er läuft weiter, während du in den
+Controller-Modus zurückschaltest.
+
+| Was | Wie |
+|---|---|
+| Sequencer ↔ Controller umschalten | **SHIFT + STEP** |
+| Schritte setzen | Pads 1–16 = Schritte 1–16 der gewählten Spur (an/aus) |
+| Spur wählen (16 Spuren = 16 Pads/Sounds) | **SELECT + Pad** oder STEP < / STEP > |
+| Spur löschen · Spur stumm | **ERASE + Pad** · **MUTE + Pad** |
+| 8 Patterns | **Group A–H** (beim Abspielen: Wechsel am Taktende) |
+| Start/Stopp · ab Schritt 1 | **PLAY** · **RESTART** |
+| Tempo · Swing | Tempo-Regler 40–250 BPM · Swing-Regler 0–50 % |
+| Synchron | folgt der MIDI-Clock deiner App (Start/Stopp/Weiter); ohne Clock läuft er selbst |
+
+Spur *n* spielt Note 35 + *n* auf Kanal 1, genau wie Pad *n* – jede Drum-App mit der üblichen Anordnung (Note 36 =
+erstes Pad) geht sofort. Die Pads zeigen die Schritte der Spur, der laufende Schritt leuchtet hell, die Group-Tasten
+zeigen das Pattern. Links im Display stehen Pattern, Spur, Note, Tempo, Swing und PLAY/STOP, rechts die 16 Schritte
+mit Laufmarke.
+
+Am Gerät und am iPad getestet. Die Patterns liegen im Arbeitsspeicher der MK1: beim Abstecken sind sie weg.
 
 ![Re:Edit MK1 auf Deutsch](grafik/reedit_mk1.png)
 
@@ -177,6 +231,7 @@ Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2-ReConnect
 ([F1-Re:Connect](https://github.com/AdTurntables/F1-ReConnect)) ist die Maschine MK1 das dritte Gerät.
 
 ### Was die MK1 mit Re:Connect MK1 kann
+- **Eingebauter Step-Sequencer** (siehe oben), ohne Maschine-Software und ohne Sequencer-App
 - Standard-USB-MIDI (class compliant), keine Treiber nötig. Name: „Maschine MK1“
 - 16 Pads mit Velocity, 41 Tasten, 8 Regler plus Volume, Tempo und Swing (endlos, relativ oder absolut)
 - Jedes Bedienelement frei belegbar mit Re:Edit MK1: Note, CC oder Programmwechsel, Kanal 1–16, Taster oder
@@ -184,8 +239,6 @@ Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2-ReConnect
 - LEDs: Tasten leuchten beim Drücken, Pads mit ihrer Velocity; deine Software kann jede LED per MIDI setzen
 - Beide Displays arbeiten selbstständig: letztes Pad mit Note und Velocity, letzte Taste, Volume/Tempo/Swing, die
   letzte MIDI-Nachricht deiner Software, K1–K8 als Balken
-- Step-Sequencer (SHIFT + STEP): 16 Spuren × 16 Schritte, 8 Patterns (Group A–H), Tempo und Swing an den Reglern,
-  folgt MIDI-Clock
 - Startbild „Maschine | Re:Connect“ beim Einstecken
 - Die Firmware ist komplett neu und eigen (C für den 8051 im Cypress FX2LP der MK1). Sie enthält keinen Code von
   Native Instruments.

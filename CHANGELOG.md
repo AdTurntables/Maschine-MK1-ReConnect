@@ -3,6 +3,9 @@
 ## 1.0 Beta 1 (v1.0.0-beta1) – first public test run
 
 **English**
+- **New: built-in step sequencer in the MK1** (SHIFT + STEP): 16 tracks × 16 steps, 8 patterns (Group A–H), tempo
+  40–250 BPM and swing on the knobs, mute/erase per track, follows MIDI clock, shown on both displays. Runs inside the
+  MK1 – no Maschine software or sequencer app needed.
 - Firmware Re:Connect MK1 (firmware 7) for the Native Instruments Maschine (MK1): standard USB-MIDI without drivers,
   16 pads with velocity, 41 buttons, 11 endless knobs, all LEDs, both displays as a live view, step sequencer
   (SHIFT + STEP, 16 tracks × 16 steps, 8 patterns, MIDI clock), start screen. Completely new firmware for the Cypress
@@ -18,6 +21,9 @@
   menu, desktop, entry under Apps for removal; Mac: Applications). Mac app (Apple Silicon + Intel) as DMG.
 
 **Deutsch**
+- **Neu: eingebauter Step-Sequencer in der MK1** (SHIFT + STEP): 16 Spuren × 16 Schritte, 8 Patterns (Group A–H),
+  Tempo 40–250 BPM und Swing an den Reglern, Stumm/Löschen je Spur, folgt MIDI-Clock, Anzeige auf beiden Displays.
+  Läuft in der MK1 selbst – ohne Maschine-Software und ohne Sequencer-App.
 - Firmware Re:Connect MK1 (Firmware 7) für die Native Instruments Maschine (MK1): Standard-USB-MIDI ohne Treiber,
   16 Pads mit Velocity, 41 Tasten, 11 Endlos-Regler, alle LEDs, beide Displays als Live-Anzeige, Step-Sequencer
   (SHIFT + STEP, 16 Spuren × 16 Schritte, 8 Patterns, MIDI-Clock), Startbild. Komplett neue Firmware für den Cypress

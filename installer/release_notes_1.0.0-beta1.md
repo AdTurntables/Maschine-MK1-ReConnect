@@ -1,9 +1,12 @@
 **Re:Connect MK1 1.0 Beta 1 – first public test run / erster öffentlicher Testlauf**
 
-Use the Native Instruments Maschine (MK1) without drivers as a freely assignable USB-MIDI controller (iPad, Mac,
-Windows, …), with live displays, a step sequencer and the Re:Edit MK1 editor.
-Die Native Instruments Maschine (MK1) ohne Treiber als frei belegbaren USB-MIDI-Controller nutzen (iPad, Mac,
-Windows, …), mit Live-Displays, Step-Sequencer und dem Editor Re:Edit MK1.
+**New: the Maschine MK1 now has its own built-in step sequencer** – 16 tracks × 16 steps, 8 patterns, tempo and
+swing on the knobs, shown on both displays, running inside the MK1 (SHIFT + STEP). On top of that: a driver-free,
+freely assignable USB-MIDI controller (iPad, Mac, Windows, …) with live displays and the Re:Edit MK1 editor.
+
+**Neu: die Maschine MK1 hat jetzt einen eigenen, eingebauten Step-Sequencer** – 16 Spuren × 16 Schritte, 8 Patterns,
+Tempo und Swing an den Reglern, Anzeige auf beiden Displays, läuft in der MK1 selbst (SHIFT + STEP). Dazu: ein
+treiberloser, frei belegbarer USB-MIDI-Controller (iPad, Mac, Windows, …) mit Live-Displays und dem Editor Re:Edit MK1.
 
 | File / Datei | |
 |---|---|
