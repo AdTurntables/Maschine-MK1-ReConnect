@@ -1,0 +1,423 @@
+{
+ "name": "Drums auf Kanal 10",
+ "name_en": "Drums on channel 10",
+ "beschreibung": "Pads auf Kanal 10 (GM-Schlagzeug ab Note 36), Group A–H wählen Programm 0–7 auf Kanal 10.",
+ "beschreibung_en": "Pads on channel 10 (GM drums from note 36), Group A–H select program 0–7 on channel 10.",
+ "belegung": {
+  "format": "mk1-reedit",
+  "version": 1,
+  "name": "Drums auf Kanal 10",
+  "beschreibung": "Pads auf Kanal 10 (GM-Schlagzeug ab Note 36), Group A–H wählen Programm 0–7 auf Kanal 10.",
+  "velocity_fest": 0,
+  "empfindlichkeit": 100,
+  "led_an": 63,
+  "led_ruhe": 0,
+  "display_licht": 63,
+  "roh_led_kanal": 3,
+  "tasten": {
+   "mute": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 0,
+    "umschalter": false
+   },
+   "solo": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 1,
+    "umschalter": false
+   },
+   "select": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 2,
+    "umschalter": false
+   },
+   "duplicate": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 3,
+    "umschalter": false
+   },
+   "navigate": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 4,
+    "umschalter": false
+   },
+   "pad_mode": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 5,
+    "umschalter": false
+   },
+   "pattern": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 6,
+    "umschalter": false
+   },
+   "scene": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 7,
+    "umschalter": false
+   },
+   "rec": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 9,
+    "umschalter": false
+   },
+   "erase": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 10,
+    "umschalter": false
+   },
+   "shift": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 11,
+    "umschalter": false
+   },
+   "grid": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 12,
+    "umschalter": false
+   },
+   "step_rechts": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 13,
+    "umschalter": false
+   },
+   "step_links": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 14,
+    "umschalter": false
+   },
+   "restart": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 15,
+    "umschalter": false
+   },
+   "group_e": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 4,
+    "umschalter": false
+   },
+   "group_f": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 5,
+    "umschalter": false
+   },
+   "group_g": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 6,
+    "umschalter": false
+   },
+   "group_h": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 7,
+    "umschalter": false
+   },
+   "group_d": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 3,
+    "umschalter": false
+   },
+   "group_c": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 2,
+    "umschalter": false
+   },
+   "group_b": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 1,
+    "umschalter": false
+   },
+   "group_a": {
+    "typ": "pc",
+    "kanal": 10,
+    "nummer": 0,
+    "umschalter": false
+   },
+   "control": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 24,
+    "umschalter": false
+   },
+   "browse": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 25,
+    "umschalter": false
+   },
+   "pfeil_links": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 26,
+    "umschalter": false
+   },
+   "snap": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 27,
+    "umschalter": false
+   },
+   "autowrite": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 28,
+    "umschalter": false
+   },
+   "pfeil_rechts": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 29,
+    "umschalter": false
+   },
+   "sampling": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 30,
+    "umschalter": false
+   },
+   "step": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 31,
+    "umschalter": false
+   },
+   "display8": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 32,
+    "umschalter": false
+   },
+   "display7": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 33,
+    "umschalter": false
+   },
+   "display6": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 34,
+    "umschalter": false
+   },
+   "display5": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 35,
+    "umschalter": false
+   },
+   "display4": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 36,
+    "umschalter": false
+   },
+   "display3": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 37,
+    "umschalter": false
+   },
+   "display2": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 38,
+    "umschalter": false
+   },
+   "display1": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 39,
+    "umschalter": false
+   },
+   "note_repeat": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 40,
+    "umschalter": false
+   },
+   "play": {
+    "typ": "note",
+    "kanal": 2,
+    "nummer": 41,
+    "umschalter": false
+   }
+  },
+  "pads": {
+   "pad1": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 36,
+    "umschalter": false
+   },
+   "pad2": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 37,
+    "umschalter": false
+   },
+   "pad3": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 38,
+    "umschalter": false
+   },
+   "pad4": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 39,
+    "umschalter": false
+   },
+   "pad5": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 40,
+    "umschalter": false
+   },
+   "pad6": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 41,
+    "umschalter": false
+   },
+   "pad7": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 42,
+    "umschalter": false
+   },
+   "pad8": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 43,
+    "umschalter": false
+   },
+   "pad9": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 44,
+    "umschalter": false
+   },
+   "pad10": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 45,
+    "umschalter": false
+   },
+   "pad11": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 46,
+    "umschalter": false
+   },
+   "pad12": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 47,
+    "umschalter": false
+   },
+   "pad13": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 48,
+    "umschalter": false
+   },
+   "pad14": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 49,
+    "umschalter": false
+   },
+   "pad15": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 50,
+    "umschalter": false
+   },
+   "pad16": {
+    "typ": "note",
+    "kanal": 10,
+    "nummer": 51,
+    "umschalter": false
+   }
+  },
+  "regler": {
+   "k1": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 20
+   },
+   "k2": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 21
+   },
+   "k3": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 22
+   },
+   "k4": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 23
+   },
+   "k5": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 24
+   },
+   "k6": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 25
+   },
+   "k7": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 26
+   },
+   "k8": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 27
+   },
+   "volume": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 28
+   },
+   "tempo": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 29
+   },
+   "swing": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 30
+   }
+  },
+  "name_en": "Drums on channel 10",
+  "beschreibung_en": "Pads on channel 10 (GM drums from note 36), Group A–H select program 0–7 on channel 10."
+ }
+}

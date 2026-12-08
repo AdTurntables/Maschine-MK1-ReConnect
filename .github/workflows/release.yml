@@ -1,0 +1,160 @@
+# Baut den Installer von Re:Connect MK1 fuer Windows (eine .exe) und macOS (DMG). Es gibt kein eigenes Setup:
+# der Installer spielt die Firmware auf die Maschine MK1 und legt den Editor Re:Edit MK1 mit auf den Rechner.
+#
+# - Von Hand: Reiter "Actions" -> "release" -> "Run workflow": baut und legt die Dateien als Artefakte ab.
+# - Push eines Tags v* (z. B. v1.0.0-beta1): baut zusaetzlich einen Release-ENTWURF (draft, pre-release) mit den
+#   Dateien und SHA256SUMS.txt. Veroeffentlicht wird er erst von Hand auf GitHub.
+# Die Programme enthalten keine Firmware von Native Instruments (Pruefung in installer/build_programs.py).
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tests
+        run: python -I -m unittest discover -s tests
+      - name: PyInstaller und Pillow
+        run: python -m pip install --disable-pip-version-check pyinstaller pillow
+      - name: Installer bauen (mit Re:Edit MK1 darin)
+        shell: pwsh
+        run: ./installer/build_windows.ps1
+      - name: Test - Installer ohne MK1 und Re:Edit MK1 einrichten, starten, entfernen
+        shell: pwsh
+        run: |
+          $exe = Get-Item release/*-Windows.exe
+          "{0}  {1:N1} MB" -f $exe.Name, ($exe.Length / 1MB)
+          $p = Start-Process $exe.FullName -ArgumentList "--cli","check","--lang","en" -Wait -PassThru
+          $log = Get-Content "$env:TEMP\ReConnect-MK1-Installer.log" -Raw
+          $log
+          if ($log -notmatch "installer 1.0 Beta 1") { throw "Installer startet nicht" }
+          if ($log -match "Traceback") { throw "Absturz im Installer" }
+          $p = Start-Process $exe.FullName -ArgumentList "--cli","reedit","--lang","en" -Wait -PassThru
+          Get-Content "$env:TEMP\ReConnect-MK1-Installer.log"
+          if ($p.ExitCode -ne 0) { throw "Re:Edit-MK1-Einrichtung fehlgeschlagen ($($p.ExitCode))" }
+          $dir = Join-Path $env:LOCALAPPDATA "Programs\Re-Connect MK1"
+          $menu = Join-Path ([Environment]::GetFolderPath("Programs")) "Re-Connect MK1\Re-Edit MK1.lnk"
+          $desk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Re-Edit MK1.lnk"
+          $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ReConnectMK1.ReEdit"
+          foreach ($f in @("$dir\ReEditMK1.exe", "$dir\uninstall.cmd", "$dir\THIRD_PARTY_NOTICES.txt", $menu, $desk)) { if (-not (Test-Path $f)) { throw "fehlt: $f" } }
+          if (-not (Test-Path $key)) { throw "kein Eintrag unter Installierte Apps" }
+          (Get-ItemProperty $key).DisplayName
+          $r = Start-Process "$dir\ReEditMK1.exe" -ArgumentList "--kein-browser","--port","8768" -PassThru
+          Start-Sleep 8
+          (Invoke-WebRequest http://127.0.0.1:8768/api/status -UseBasicParsing).Content
+          (Invoke-WebRequest http://127.0.0.1:8768/ -UseBasicParsing).StatusCode
+          Stop-Process -Id $r.Id -Force -ErrorAction SilentlyContinue
+          Get-Process ReEditMK1 -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
+          $u = (Get-ItemProperty $key).UninstallString
+          $u
+          Start-Process cmd.exe -ArgumentList ($u -replace '^cmd\.exe\s+', '') -Wait
+          Start-Sleep 5
+          foreach ($f in @($dir, $menu, $desk, $key)) { if (Test-Path $f) { throw "nach dem Entfernen noch da: $f" } }
+          "Re:Edit MK1 eingerichtet, gestartet und wieder entfernt."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MK1-ReConnect-Windows
+          path: release/*-Windows.exe
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tests (macOS, nur zur Information)
+        continue-on-error: true
+        run: python -I -m unittest discover -s tests
+      - name: Pillow (Programmsymbole)
+        run: python -m pip install --disable-pip-version-check pillow
+      - uses: actions/cache@v4
+        with:
+          path: installer/mac_vendor
+          key: mac-vendor-${{ hashFiles('installer/make_mac_app.py') }}
+      - name: Mac-App bauen (laedt python-build-standalone, pyusb, libusb-package mit SHA-256-Pruefung)
+        run: python installer/make_mac_app.py
+      - name: Rauchtest der Apps (mitgeliefertes Python, ohne MK1)
+        run: |
+          set -eu
+          export MK1_RECONNECT_PACKAGED=1
+          I="dist_mac/Re-Connect MK1 Installer.app/Contents"
+          E="$I/Resources/Re-Edit MK1.app/Contents"
+          for C in "$I" "$E"; do
+            plutil -lint "$C/Info.plist"
+            sh -n "$C/MacOS/"*
+          done
+          PY="$I/Resources/python-$(uname -m)/bin/python3.12"
+          "$PY" -I -B -c "import usb.core, libusb_package, tkinter; b = libusb_package.get_libusb1_backend(); print('libusb', b is not None, len(list(usb.core.find(find_all=True, backend=b))), 'USB-Geraete', 'tk', tkinter.TkVersion)"
+          set +e
+          "$PY" -I -B "$I/Resources/app/installer/run_installer.py" --cli check --lang en > out.txt 2>&1
+          set -e
+          cat out.txt
+          grep -q "installer 1.0 Beta 1" out.txt
+          if grep -q "Traceback" out.txt; then echo "Absturz im Installer"; exit 1; fi
+          "$E/Resources/python-$(uname -m)/bin/python3.12" -I -B "$E/Resources/app/tools/reedit/reedit.py" --kein-browser --port 8766 > reedit.txt 2>&1 &
+          P=$!
+          sleep 6
+          curl -fsS http://127.0.0.1:8766/api/status || { cat reedit.txt; kill $P; exit 1; }
+          curl -fsS -o /dev/null http://127.0.0.1:8766/ || { cat reedit.txt; kill $P; exit 1; }
+          kill $P || true
+      - name: DMG bauen
+        run: sh installer/build_mac_dmg.sh
+      - name: Test - Re-Edit MK1 aus dem Installer nach /Applications legen und starten (ohne MK1)
+        run: |
+          set -eu
+          I="dist_mac/Re-Connect MK1 Installer.app/Contents"
+          "$I/Resources/python-$(uname -m)/bin/python3.12" -I -B "$I/Resources/app/installer/run_installer.py" --cli reedit --lang en
+          E="/Applications/Re-Edit MK1.app/Contents"
+          test -x "$E/MacOS/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$E/Info.plist")"
+          MK1_RECONNECT_PACKAGED=1 "$E/Resources/python-$(uname -m)/bin/python3.12" -I -B "$E/Resources/app/tools/reedit/reedit.py" --kein-browser --port 8767 > inst_reedit.txt 2>&1 &
+          P=$!
+          sleep 6
+          curl -fsS http://127.0.0.1:8767/api/status || { cat inst_reedit.txt; kill $P; exit 1; }
+          kill $P || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MK1-ReConnect-Mac
+          path: release/*-Mac.dmg
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tag passt zur Version?
+        run: |
+          v="$(python -c 'import sys; sys.path.insert(0, "installer"); import build_programs as b; print(b.VERSION_TAG)')"
+          test "${GITHUB_REF_NAME}" = "v$v" || { echo "Tag ${GITHUB_REF_NAME} passt nicht zu Version v$v"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Dateien sammeln und Pruefsummen
+        run: python installer/make_release.py --from artifacts --require windows --require dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: "Re:Connect MK1 1.0 Beta 1"
+          body_path: installer/release_notes_1.0.0-beta1.md
+          draft: true
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: |
+            release/MK1-ReConnect-*-Windows.exe
+            release/MK1-ReConnect-*-Mac.dmg
+            release/SHA256SUMS.txt

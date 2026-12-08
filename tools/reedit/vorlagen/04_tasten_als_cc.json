@@ -1,0 +1,423 @@
+{
+ "name": "Tasten als CC",
+ "name_en": "Buttons as CC",
+ "beschreibung": "Alle Tasten senden CC 64 + Tastennummer auf Kanal 2 (127/0) – gut zum MIDI-Lernen in Apps. MUTE, SOLO, SNAP, AUTOWRITE und NOTE REPEAT schalten um (an/aus).",
+ "beschreibung_en": "All buttons send CC 64 + button number on channel 2 (127/0) – handy for MIDI learn in apps. MUTE, SOLO, SNAP, AUTOWRITE and NOTE REPEAT toggle (on/off).",
+ "belegung": {
+  "format": "mk1-reedit",
+  "version": 1,
+  "name": "Tasten als CC",
+  "beschreibung": "Alle Tasten senden CC 64 + Tastennummer auf Kanal 2 (127/0) – gut zum MIDI-Lernen in Apps. MUTE, SOLO, SNAP, AUTOWRITE und NOTE REPEAT schalten um (an/aus).",
+  "velocity_fest": 0,
+  "empfindlichkeit": 100,
+  "led_an": 63,
+  "led_ruhe": 0,
+  "display_licht": 63,
+  "roh_led_kanal": 3,
+  "tasten": {
+   "mute": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 64,
+    "umschalter": true
+   },
+   "solo": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 65,
+    "umschalter": true
+   },
+   "select": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 66,
+    "umschalter": false
+   },
+   "duplicate": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 67,
+    "umschalter": false
+   },
+   "navigate": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 68,
+    "umschalter": false
+   },
+   "pad_mode": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 69,
+    "umschalter": false
+   },
+   "pattern": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 70,
+    "umschalter": false
+   },
+   "scene": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 71,
+    "umschalter": false
+   },
+   "rec": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 73,
+    "umschalter": false
+   },
+   "erase": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 74,
+    "umschalter": false
+   },
+   "shift": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 75,
+    "umschalter": false
+   },
+   "grid": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 76,
+    "umschalter": false
+   },
+   "step_rechts": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 77,
+    "umschalter": false
+   },
+   "step_links": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 78,
+    "umschalter": false
+   },
+   "restart": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 79,
+    "umschalter": false
+   },
+   "group_e": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 80,
+    "umschalter": false
+   },
+   "group_f": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 81,
+    "umschalter": false
+   },
+   "group_g": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 82,
+    "umschalter": false
+   },
+   "group_h": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 83,
+    "umschalter": false
+   },
+   "group_d": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 84,
+    "umschalter": false
+   },
+   "group_c": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 85,
+    "umschalter": false
+   },
+   "group_b": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 86,
+    "umschalter": false
+   },
+   "group_a": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 87,
+    "umschalter": false
+   },
+   "control": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 88,
+    "umschalter": false
+   },
+   "browse": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 89,
+    "umschalter": false
+   },
+   "pfeil_links": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 90,
+    "umschalter": false
+   },
+   "snap": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 91,
+    "umschalter": true
+   },
+   "autowrite": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 92,
+    "umschalter": true
+   },
+   "pfeil_rechts": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 93,
+    "umschalter": false
+   },
+   "sampling": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 94,
+    "umschalter": false
+   },
+   "step": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 95,
+    "umschalter": false
+   },
+   "display8": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 96,
+    "umschalter": false
+   },
+   "display7": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 97,
+    "umschalter": false
+   },
+   "display6": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 98,
+    "umschalter": false
+   },
+   "display5": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 99,
+    "umschalter": false
+   },
+   "display4": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 100,
+    "umschalter": false
+   },
+   "display3": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 101,
+    "umschalter": false
+   },
+   "display2": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 102,
+    "umschalter": false
+   },
+   "display1": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 103,
+    "umschalter": false
+   },
+   "note_repeat": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 104,
+    "umschalter": true
+   },
+   "play": {
+    "typ": "cc",
+    "kanal": 2,
+    "nummer": 105,
+    "umschalter": false
+   }
+  },
+  "pads": {
+   "pad1": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 36,
+    "umschalter": false
+   },
+   "pad2": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 37,
+    "umschalter": false
+   },
+   "pad3": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 38,
+    "umschalter": false
+   },
+   "pad4": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 39,
+    "umschalter": false
+   },
+   "pad5": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 40,
+    "umschalter": false
+   },
+   "pad6": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 41,
+    "umschalter": false
+   },
+   "pad7": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 42,
+    "umschalter": false
+   },
+   "pad8": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 43,
+    "umschalter": false
+   },
+   "pad9": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 44,
+    "umschalter": false
+   },
+   "pad10": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 45,
+    "umschalter": false
+   },
+   "pad11": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 46,
+    "umschalter": false
+   },
+   "pad12": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 47,
+    "umschalter": false
+   },
+   "pad13": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 48,
+    "umschalter": false
+   },
+   "pad14": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 49,
+    "umschalter": false
+   },
+   "pad15": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 50,
+    "umschalter": false
+   },
+   "pad16": {
+    "typ": "note",
+    "kanal": 1,
+    "nummer": 51,
+    "umschalter": false
+   }
+  },
+  "regler": {
+   "k1": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 20
+   },
+   "k2": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 21
+   },
+   "k3": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 22
+   },
+   "k4": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 23
+   },
+   "k5": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 24
+   },
+   "k6": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 25
+   },
+   "k7": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 26
+   },
+   "k8": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 27
+   },
+   "volume": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 28
+   },
+   "tempo": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 29
+   },
+   "swing": {
+    "art": "relativ",
+    "kanal": 1,
+    "cc": 30
+   }
+  },
+  "name_en": "Buttons as CC",
+  "beschreibung_en": "All buttons send CC 64 + button number on channel 2 (127/0) – handy for MIDI learn in apps. MUTE, SOLO, SNAP, AUTOWRITE and NOTE REPEAT toggle (on/off)."
+ }
+}

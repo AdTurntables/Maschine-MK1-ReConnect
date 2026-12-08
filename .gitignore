@@ -1,0 +1,30 @@
+# NIs Firmware, Backups und Zwischenstaende (nie einchecken)
+original/
+reference/
+work/
+input/
+extract/
+*.bin
+*.mk1backup
+*.mk1backup.txt
+DeviceUpdater*
+*.zip
+
+# Firmware-Bau: nur das fertige Image gehoert ins Repository
+firmware/build/*
+!firmware/build/mk1_midi.iic
+
+# Gebaute Programme und Release-Dateien
+dist/
+dist_win/
+dist_mac/
+release/
+/build/
+installer/mac_vendor/
+*.spec
+*.dmg
+*.part
+
+# Python
+__pycache__/
+*.pyc
