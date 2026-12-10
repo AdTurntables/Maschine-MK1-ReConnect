@@ -1,6 +1,6 @@
 ---
 name: Test report / Testbericht
-about: Report a test of Re:Connect MK1 or Re:Edit, also a successful one / Einen Test melden, auch einen erfolgreichen
+about: Report a test of Maschine MK1 - Re:Connect or Re:Edit, also a successful one / Einen Test melden, auch einen erfolgreichen
 title: "[Test] "
 ---
 

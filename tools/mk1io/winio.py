@@ -8,7 +8,7 @@ Belegt aus gbxusb.sys (x64, Ghidra, work/gbx; ANALYSE.md "Installer"):
     auf die Antwort von EP 0x81 und gibt sie im Ausgabepuffer zurueck ([Befehl][Daten]).
   * Der Treiber laedt beim Einstecken FW 17 in den RAM, wenn bcdDevice < 0x11 ist - aber erst, nachdem seine
     prepareHardware genau ein Interface mit EP 0x81/0x01 gefunden hat. Das gilt nur fuer NIs Firmware (FW 13) im
-    EEPROM. Mit Re:Connect MK1 (USB-MIDI, bcdDevice 0x0010) bricht er ab (Code 10, am Geraet gesehen 07.12.2026):
+    EEPROM. Mit Maschine MK1 - Re:Connect (USB-MIDI, bcdDevice 0x0010) bricht er ab (Code 10, am Geraet gesehen 07.12.2026):
     unter Windows laesst sich also nur eine MK1 mit NIs Firmware beschreiben, Update/Rueckweg nur ueber libusb (Mac).
 [V] Am Geraet noch nicht geprueft (GUID und Antwortformat aus dem Code gelesen). Deshalb sucht interface_paths()
 auch unter allen anderen Interface-Klassen nach Pfaden der MK1, und open_control() nimmt nur einen Pfad, der auf

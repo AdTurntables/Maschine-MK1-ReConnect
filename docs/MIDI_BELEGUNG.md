@@ -1,4 +1,4 @@
-# MIDI-Belegung der Firmware Re:Connect MK1 (Firmware 7)
+# MIDI-Belegung der Firmware Maschine MK1 - Re:Connect (Firmware 7)
 
 USB-MIDI (Audio Class 1.0), ein Kabel. Name am Rechner/iPad: **„Maschine MK1“**. bcdDevice 0x0010.
 

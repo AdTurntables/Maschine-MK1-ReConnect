@@ -1,6 +1,6 @@
 """macOS/Linux: die MK1 ueber libusb (pyusb, libusb-package) ansprechen - kein Treiber noetig.
 
-  bcdDevice 0x0010 (Re:Connect MK1 laeuft)   -> direkt mk1eeprom.Mk1 (Vendor-Requests 0x58/0x59/0x5C)
+  bcdDevice 0x0010 (Maschine MK1 - Re:Connect laeuft)   -> direkt mk1eeprom.Mk1 (Vendor-Requests 0x58/0x59/0x5C)
   sonst (NIs FW 13/17, leere FX2 04B4:8613)  -> zuerst die eigene Firmware per 0xA0 in den RAM laden (wie NIs Treiber
                                                es mit FW 17 tut; ins EEPROM wird dabei nichts geschrieben), auf die
                                                Neuanmeldung mit bcdDevice 0x0010 warten, dann wie oben.
@@ -84,7 +84,7 @@ def open_mk1(firmware, log=print, sleep=time.sleep, wait=20.0):
         return None, None
     d = devs[0]
     if d.idVendor == VID and d.bcdDevice == EIGEN_BCD:
-        return mk1eeprom.Mk1(d), "Re:Connect MK1 (bcdDevice 0x0010)"
+        return mk1eeprom.Mk1(d), "Maschine MK1 - Re:Connect (bcdDevice 0x0010)"
     serie = device_string(d, d.iSerialNumber) if d.idVendor == VID else None
     serie = (serie or RAM_SERIE)[:16].ljust(16)
     was = "leere FX2 (04B4:8613)" if d.idVendor == CY_VID else "NI-Firmware (bcdDevice %#06x)" % d.bcdDevice

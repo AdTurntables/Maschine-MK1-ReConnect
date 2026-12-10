@@ -402,7 +402,7 @@ class App:
             for k in range(4):
                 x, y = 288 + k * 48, 58 + r * 70
                 pads.append((r, k, c.create_rectangle(x, y, x + 40, y + 60, fill="#30353f", outline="#454c58")))
-        title = c.create_text(260, 378, text="Re:Connect MK1", font=self.F(12, "bold"), fill="#15181e")
+        title = c.create_text(260, 378, text="Maschine MK1 - Re:Connect", font=self.F(12, "bold"), fill="#15181e")
         words = ("Maschine", "Re:Connect")
         st = {"i": 0, "done": False}
 

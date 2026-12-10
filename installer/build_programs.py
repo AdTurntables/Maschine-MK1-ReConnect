@@ -1,8 +1,8 @@
-"""Baut die fertigen Programme von Re:Connect MK1 (Vorbild: Re:Connect F1 installer/build_programs.py).
+"""Baut die fertigen Programme von Maschine MK1 - Re:Connect (Vorbild: Re:Connect F1 installer/build_programs.py).
 
   python installer/build_programs.py      baut dist/ReEditMK1.exe (tools/reedit/baue_exe.py), dann
                                           dist_win/ReConnect-MK1-Installer.exe (mit ReEditMK1.exe darin) und
-                                          release/MK1-ReConnect-<Version>-Windows.exe
+                                          release/Maschine-MK1-ReConnect-<Version>-Windows.exe
   python installer/make_mac_app.py        Mac-ZIP (benutzt die Listen und Pruefungen hier)
 
 Es gibt kein eigenes Setup: heruntergeladen wird nur der Installer. Er spielt die Firmware auf die MK1 und legt den
@@ -31,11 +31,11 @@ REEDIT_DIR = os.path.join(ROOT, "tools", "reedit")
 sys.path.insert(0, REEDIT_DIR)
 import baue_exe  # noqa: E402
 
-PRODUCT = "Re:Connect MK1"
+PRODUCT = "Maschine MK1 - Re:Connect"
 VERSION_TEXT = "1.0 Beta 1"                    # = mk1_installer.VERSION
 VERSION_TAG = "1.0.0-beta1"                    # Dateinamen
 VERSION_NUM = "1.0.0.1"                        # Windows-Dateiversion (4 Zahlen)
-REPO_URL = "https://github.com/AdTurntables/MK1-ReConnect"
+REPO_URL = "https://github.com/AdTurntables/Maschine-MK1-ReConnect"
 DIST = os.path.join(ROOT, "dist")              # ReEditMK1.exe (baue_exe.py)
 DIST_WIN = os.path.join(ROOT, "dist_win")
 DIST_MAC = os.path.join(ROOT, "dist_mac")
@@ -306,7 +306,7 @@ def version_file(name, exe, description):
   ffi=FixedFileInfo(filevers=%(n)r, prodvers=%(n)r, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0,
                     date=(0, 0)),
   kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('CompanyName', 'Re:Connect MK1'),
+    StringStruct('CompanyName', 'Maschine MK1 - Re:Connect'),
     StringStruct('FileDescription', %(desc)r),
     StringStruct('FileVersion', %(ver)r),
     StringStruct('InternalName', %(name)r),
@@ -350,7 +350,7 @@ def build_reedit():
     args = baue_exe.pyinstaller_args(baue_exe.make_icon())
     i = args.index("--onefile")
     args[i:i] = ["--version-file", version_file(baue_exe.NAME, baue_exe.NAME + ".exe",
-                                                "Re:Edit MK1 - MIDI editor for Re:Connect MK1")]
+                                                "Re:Edit MK1 - MIDI editor for Maschine MK1 - Re:Connect")]
     print("PyInstaller:", baue_exe.NAME)
     subprocess.run(args, check=True)
     exe = os.path.join(baue_exe.DIST, baue_exe.NAME + ".exe")
@@ -360,7 +360,7 @@ def build_reedit():
 
 
 NO_SSL = ("ssl", "_ssl", "_hashlib")                      # kein HTTPS noetig: OpenSSL bleibt draussen
-WIN_OUT = os.path.join(RELEASE, "MK1-ReConnect-%s-Windows.exe" % VERSION_TAG)
+WIN_OUT = os.path.join(RELEASE, "Maschine-MK1-ReConnect-%s-Windows.exe" % VERSION_TAG)
 
 
 def build_windows():
@@ -389,7 +389,7 @@ def build_windows():
         shutil.copyfile(pylic, dst)
         extra.append((dst, "installer/licenses"))
     inst = pyinstaller("ReConnect-MK1-Installer", STARTER_INSTALLER, RES_INSTALLER,
-                       "Re:Connect MK1 Installer", icon_ico("installer"), exclude=NO_SSL, extra=extra)
+                       "Maschine MK1 - Re:Connect Installer", icon_ico("installer"), exclude=NO_SSL, extra=extra)
     os.makedirs(RELEASE, exist_ok=True)
     shutil.copyfile(inst, WIN_OUT)
     print("Fertig: %s (%.1f MB)" % (WIN_OUT, os.path.getsize(WIN_OUT) / 1e6))

@@ -1,13 +1,13 @@
-"""Sammelt die Release-Dateien von Re:Connect MK1 in release/ und schreibt release/SHA256SUMS.txt.
+"""Sammelt die Release-Dateien von Maschine MK1 - Re:Connect in release/ und schreibt release/SHA256SUMS.txt.
 
   python installer/make_release.py                 nimmt, was in release/ schon liegt
   python installer/make_release.py --from DIR ...  kopiert passende Dateien zuerst aus DIR (z. B. Artefakte von
                                                     GitHub Actions) nach release/
 
 Erwartet werden (vorher bauen):
-  MK1-ReConnect-<Version>-Windows.exe         installer/build_windows.ps1 (der Installer, mit Re:Edit darin)
-  MK1-ReConnect-<Version>-Mac.dmg             installer/build_mac_dmg.sh (nur auf macOS)
-  MK1-ReConnect-<Version>-Mac.zip             installer/make_mac_app.py (auch unter Windows; gleicher Inhalt wie die
+  Maschine-MK1-ReConnect-<Version>-Windows.exe         installer/build_windows.ps1 (der Installer, mit Re:Edit darin)
+  Maschine-MK1-ReConnect-<Version>-Mac.dmg             installer/build_mac_dmg.sh (nur auf macOS)
+  Maschine-MK1-ReConnect-<Version>-Mac.zip             installer/make_mac_app.py (auch unter Windows; gleicher Inhalt wie die
                                              DMG, nicht im Release)
 Fehlende Dateien werden gemeldet, aber nicht verlangt (lokal unter Windows entsteht keine DMG).
 SHA256SUMS.txt hat das uebliche Format ("<sha256>  <datei>", pruefbar mit  shasum -a 256 -c  bzw.
@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_programs as bp  # noqa: E402
 
-PREFIX = "MK1-ReConnect-%s" % bp.VERSION_TAG
+PREFIX = "Maschine-MK1-ReConnect-%s" % bp.VERSION_TAG
 EXPECTED = [PREFIX + "-Windows.exe", PREFIX + "-Mac.dmg", PREFIX + "-Mac.zip"]
 SUMS = "SHA256SUMS.txt"
 

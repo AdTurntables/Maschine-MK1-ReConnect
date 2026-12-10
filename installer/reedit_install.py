@@ -3,11 +3,11 @@ Programm, das man herunterlaedt). Vorbild: Re:Connect F1 installer/reedit_instal
 
 Der Installer traegt Re:Edit MK1 fertig in sich:
   Windows:  <RES>/reedit_app/ReEditMK1.exe                       (build_programs.py, PyInstaller --add-data)
-  macOS:    Re-Connect MK1 Installer.app/Contents/Resources/Re-Edit MK1.app   (make_mac_app.py)
+  macOS:    Maschine MK1 - Re-Connect Installer.app/Contents/Resources/Re-Edit MK1.app   (make_mac_app.py)
 
 Ziel:
-  Windows:  %LOCALAPPDATA%\\Programs\\Re-Connect MK1\\ReEditMK1.exe, Verknuepfungen "Re-Edit MK1" im Startmenue
-            (Ordner "Re-Connect MK1") und auf dem Desktop, Eintrag unter "Installierte Apps" (nur fuer den eigenen
+  Windows:  %LOCALAPPDATA%\\Programs\\Maschine MK1 - Re-Connect\\ReEditMK1.exe, Verknuepfungen "Re-Edit MK1" im Startmenue
+            (Ordner "Maschine MK1 - Re-Connect") und auf dem Desktop, Eintrag unter "Installierte Apps" (nur fuer den eigenen
             Benutzer, keine Adminrechte). Entfernen dort oder mit uninstall.cmd im Programmordner.
   macOS:    /Applications/Re-Edit MK1.app (wenn beschreibbar, sonst ~/Applications). Entfernen: in den Papierkorb.
 """
@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 
-APP_DIR_NAME = "Re-Connect MK1"
+APP_DIR_NAME = "Maschine MK1 - Re-Connect"
 EXE = "ReEditMK1.exe"
 MAC_APP = "Re-Edit MK1.app"
 LINK = "Re-Edit MK1.lnk"
@@ -25,8 +25,8 @@ NO_WINDOW = 0x08000000
 
 TEXT = {
     "ok": ("Re:Edit MK1 ist installiert: %s", "Re:Edit MK1 is installed: %s"),
-    "links": ("Verknüpfungen: Startmenü (Re-Connect MK1 → Re-Edit MK1) und Desktop",
-              "Shortcuts: Start menu (Re-Connect MK1 → Re-Edit MK1) and desktop"),
+    "links": ("Verknüpfungen: Startmenü (Maschine MK1 - Re-Connect → Re-Edit MK1) und Desktop",
+              "Shortcuts: Start menu (Maschine MK1 - Re-Connect → Re-Edit MK1) and desktop"),
     "nolinks": ("Verknüpfungen konnten nicht angelegt werden (%s). Re:Edit MK1 liegt trotzdem unter %s.",
                 "Could not create shortcuts (%s). Re:Edit MK1 is still in %s."),
     "busy": ("Re:Edit MK1 läuft gerade. Bitte schließen und noch einmal versuchen.",
@@ -101,7 +101,7 @@ def _uninstall_cmd(app_dir, menu_dir, desktop):
     return "\r\n".join([
         "@echo off",
         "chcp 65001 >nul",
-        "rem Re:Edit MK1 (Re:Connect MK1) entfernen / remove. Backups in Dokumente\\ReConnect-MK1-Backup bleiben.",
+        "rem Re:Edit MK1 (Maschine MK1 - Re:Connect) entfernen / remove. Backups in Dokumente\\ReConnect-MK1-Backup bleiben.",
         "taskkill /im %s /f >nul 2>&1" % EXE,
         "del /q %s >nul 2>&1" % q(os.path.join(menu_dir, LINK)),
         "rmdir %s >nul 2>&1" % q(menu_dir),
@@ -120,7 +120,7 @@ def _register(app_dir, exe, size):
     k = winreg.CreateKey(winreg.HKEY_CURRENT_USER, UNINSTALL_KEY)
     try:
         vals = {
-            "DisplayName": "Re:Edit MK1 (Re:Connect MK1)",
+            "DisplayName": "Re:Edit MK1 (Maschine MK1 - Re:Connect)",
             "DisplayVersion": zi.VERSION,
             "Publisher": "AdTurntables",
             "DisplayIcon": exe,

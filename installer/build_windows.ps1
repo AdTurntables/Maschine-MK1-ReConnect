@@ -1,6 +1,6 @@
-# Baut den Windows-Installer von Re:Connect MK1 (Python 3.10+, PyInstaller; Pillow fuer die Symbole).
+# Baut den Windows-Installer von Maschine MK1 - Re:Connect (Python 3.10+, PyInstaller; Pillow fuer die Symbole).
 #
-#   installer\build_windows.ps1   -> release\MK1-ReConnect-1.0.0-beta1-Windows.exe
+#   installer\build_windows.ps1   -> release\Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe
 #                                    (der Installer, mit dem Editor Re:Edit darin; kein eigenes Setup)
 #
 # Die Programme enthalten keinen NI-Code: die Firmware ist eine eigene (firmware/, SDCC); build_programs.py prueft

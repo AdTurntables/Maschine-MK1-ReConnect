@@ -1,4 +1,4 @@
-<h1 align="center">Re:Connect MK1</h1>
+<h1 align="center">Maschine MK1 - Re:Connect</h1>
 
 ## MK1-Re:Connect
 
@@ -26,7 +26,7 @@ The assignment is stored in the MK1 itself.
 
 ## New: the built-in step sequencer
 The original MK1 was only a remote control for NI's Maschine software: without it, it could do nothing. With
-Re:Connect MK1 the sequencer runs **inside the MK1**. It sends notes to whatever you plug it into (for example a
+Maschine MK1 - Re:Connect the sequencer runs **inside the MK1**. It sends notes to whatever you plug it into (for example a
 drum app on the iPad, a DAW, or a hardware synth via a USB host), and it keeps running while you switch back to controller mode.
 
 | What | How |
@@ -58,7 +58,7 @@ That's how the idea for the **Re:Connect project** came about: breathing new lif
 After the Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2-ReConnect)) and the Traktor Kontrol F1
 ([F1-Re:Connect](https://github.com/AdTurntables/F1-ReConnect)), the Maschine MK1 is the third device.
 
-## What the MK1 can do with Re:Connect MK1
+## What the MK1 can do with Re:Connect
 - **Built-in step sequencer** (see above), without Maschine software or a sequencer app
 - Standard USB-MIDI (class compliant), no drivers needed. Name: "Maschine MK1"
 - 16 pads with velocity, 41 buttons, 8 knobs plus Volume, Tempo and Swing (endless, relative or absolute)
@@ -76,14 +76,14 @@ Under **[Releases](../../releases)**:
 
 | File | What for |
 |---|---|
-| `MK1-ReConnect-1.0.0-beta1-Windows.exe` | **Installer for Windows**: writes the firmware to the MK1 and installs the **Re:Edit MK1** editor on your computer |
-| `MK1-ReConnect-1.0.0-beta1-Mac.dmg` | **Installer for macOS** (Apple Silicon + Intel): the same, as the app **Re-Connect MK1 Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe` | **Installer for Windows**: writes the firmware to the MK1 and installs the **Re:Edit MK1** editor on your computer |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Mac.dmg` | **Installer for macOS** (Apple Silicon + Intel): the same, as the app **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | checksums of the files |
 
 There is no separate setup: you download only the installer. It does everything in one go.
 
 ## Before you start
-The MK1 keeps its firmware in a small memory chip (EEPROM, 8 KB). The installer replaces it with Re:Connect MK1.
+The MK1 keeps its firmware in a small memory chip (EEPROM, 8 KB). The installer replaces it with Maschine MK1 - Re:Connect.
 It **always** saves the complete old content first (backup in `Documents/ReConnect-MK1-Backup`), reads it twice,
 writes, reads back and compares. If anything differs, it writes the backup back automatically.
 
@@ -92,17 +92,17 @@ writes, reads back and compares. If anything differs, it writes the backup back 
 | What | Windows | Mac |
 |---|---|---|
 | First install (MK1 still has NI's firmware) | yes, **needs NI's driver** for the Maschine (MK1) on that PC | yes, no driver needed (experimental) |
-| Update, or back to NI's firmware (MK1 already has Re:Connect MK1) | **no** | yes (experimental) |
+| Update, or back to NI's firmware (MK1 already has Maschine MK1 - Re:Connect) | **no** | yes (experimental) |
 | Using the MK1 afterwards (MIDI, Re:Edit MK1) | yes, **without** NI's driver | yes |
 
 Why: on Windows the installer reaches the MK1's memory only through NI's own driver, and that driver works only with
-NI's firmware. With Re:Connect MK1 on the MK1, NI's driver stops with "device error code 10". After installing on
+NI's firmware. With Maschine MK1 - Re:Connect on the MK1, NI's driver stops with "device error code 10". After installing on
 Windows, remove NI's driver so the MK1 can work as a MIDI device on that PC (Device Manager → "Maschine Controller" →
 uninstall device, tick "remove driver", plug the MK1 in again). On the Mac the installer talks to the MK1 directly
 (libusb) and needs no driver.
 
 Keep in mind:
-- With Re:Connect MK1 the MK1 no longer works with NI's Maschine software. You can go back any time with the backup
+- With Maschine MK1 - Re:Connect the MK1 no longer works with NI's Maschine software. You can go back any time with the backup
   (on a Mac).
 - Connect the MK1 directly (no hub) and never unplug it while writing (about 20 seconds).
 - **Backups may contain NI's firmware. Keep them for yourself, do not share them.**
@@ -113,14 +113,14 @@ Keep in mind:
 **Windows**
 1. Install NI's driver for the Maschine (MK1) from Native Instruments, plug in the MK1 (it must still have NI's
    firmware, i.e. work with the Maschine software). Close Maschine and Controller Editor.
-2. Start `MK1-ReConnect-1.0.0-beta1-Windows.exe`. Windows SmartScreen may warn because the program is not signed:
+2. Start `Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe`. Windows SmartScreen may warn because the program is not signed:
    "More info" → "Run anyway".
 3. Choose your language, read the note, **Check MK1** (reads only, makes the backup), then **Install**.
 4. The installer also puts **Re:Edit MK1** on your computer (Start menu, desktop, entry under Apps for removal).
 5. Remove NI's driver (see above), unplug the MK1 and plug it in again: it now shows up as "Maschine MK1".
 
 **macOS**
-1. Open the DMG and start **Re-Connect MK1 Installer**. It is not notarised by Apple: on older macOS right-click →
+1. Open the DMG and start **Maschine MK1 - Re-Connect Installer**. It is not notarised by Apple: on older macOS right-click →
    Open → Open; on macOS 15 and newer close the message, then System Settings → Privacy & Security → "Open Anyway".
 2. Connect the MK1 directly, close the Maschine software. Allow access to "Documents" if asked (backup).
 3. **Check MK1**, then **Install**. Re-Edit MK1 goes into "Applications".
@@ -197,7 +197,7 @@ Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.
 
 ### Neu: der eingebaute Step-Sequencer
 Die originale MK1 war nur eine Fernbedienung für NIs Maschine-Software: ohne sie konnte sie nichts. Mit
-Re:Connect MK1 läuft der Sequencer **in der MK1 selbst**. Er schickt die Noten an das, woran du sie ansteckst (zum
+Maschine MK1 - Re:Connect läuft der Sequencer **in der MK1 selbst**. Er schickt die Noten an das, woran du sie ansteckst (zum
 Beispiel eine Drum-App am iPad, eine DAW oder einen Hardware-Synth über einen USB-Host), und er läuft weiter, während du in den
 Controller-Modus zurückschaltest.
 
@@ -230,7 +230,7 @@ So entstand die Idee zum **Re:Connect-Projekt**: alter DJ- und Musik-Hardware ne
 Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2-ReConnect)) und dem Traktor Kontrol F1
 ([F1-Re:Connect](https://github.com/AdTurntables/F1-ReConnect)) ist die Maschine MK1 das dritte Gerät.
 
-### Was die MK1 mit Re:Connect MK1 kann
+### Was die MK1 mit Re:Connect kann
 - **Eingebauter Step-Sequencer** (siehe oben), ohne Maschine-Software und ohne Sequencer-App
 - Standard-USB-MIDI (class compliant), keine Treiber nötig. Name: „Maschine MK1“
 - 16 Pads mit Velocity, 41 Tasten, 8 Regler plus Volume, Tempo und Swing (endlos, relativ oder absolut)
@@ -248,14 +248,14 @@ Unter **[Releases](../../releases)**:
 
 | Datei | Wofür |
 |---|---|
-| `MK1-ReConnect-1.0.0-beta1-Windows.exe` | **Installer für Windows**: spielt die Firmware auf die MK1 und richtet den Editor **Re:Edit MK1** auf dem Rechner ein |
-| `MK1-ReConnect-1.0.0-beta1-Mac.dmg` | **Installer für macOS** (Apple Silicon + Intel): dasselbe, als App **Re-Connect MK1 Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe` | **Installer für Windows**: spielt die Firmware auf die MK1 und richtet den Editor **Re:Edit MK1** auf dem Rechner ein |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Mac.dmg` | **Installer für macOS** (Apple Silicon + Intel): dasselbe, als App **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | Prüfsummen der Dateien |
 
 Es gibt kein eigenes Setup: du lädst nur den Installer. Er erledigt alles in einem Durchgang.
 
 ### Bevor du anfängst
-Die MK1 hat ihre Firmware in einem kleinen Speicherchip (EEPROM, 8 KB). Der Installer ersetzt sie durch Re:Connect MK1.
+Die MK1 hat ihre Firmware in einem kleinen Speicherchip (EEPROM, 8 KB). Der Installer ersetzt sie durch Maschine MK1 - Re:Connect.
 Er sichert vorher **immer** den kompletten alten Inhalt (Backup in `Dokumente/ReConnect-MK1-Backup`), liest zweimal,
 schreibt, liest zurück und vergleicht. Weicht etwas ab, spielt er das Backup automatisch zurück.
 
@@ -264,17 +264,17 @@ schreibt, liest zurück und vergleicht. Weicht etwas ab, spielt er das Backup au
 | Was | Windows | Mac |
 |---|---|---|
 | Erstes Aufspielen (MK1 hat noch NIs Firmware) | ja, **braucht NIs Treiber** für die Maschine (MK1) auf dem PC | ja, ohne Treiber (experimentell) |
-| Aktualisieren oder zurück zu NIs Firmware (MK1 hat schon Re:Connect MK1) | **nein** | ja (experimentell) |
+| Aktualisieren oder zurück zu NIs Firmware (MK1 hat schon Maschine MK1 - Re:Connect) | **nein** | ja (experimentell) |
 | Die MK1 danach benutzen (MIDI, Re:Edit MK1) | ja, **ohne** NIs Treiber | ja |
 
 Warum: Unter Windows kommt der Installer nur über NIs eigenen Treiber an den Speicher der MK1, und dieser Treiber
-arbeitet nur mit NIs Firmware. Mit Re:Connect MK1 auf der MK1 bricht NIs Treiber mit „Gerätefehler Code 10“ ab. Nach dem
+arbeitet nur mit NIs Firmware. Mit Maschine MK1 - Re:Connect auf der MK1 bricht NIs Treiber mit „Gerätefehler Code 10“ ab. Nach dem
 Aufspielen unter Windows NIs Treiber entfernen, damit die MK1 an diesem PC als MIDI-Gerät läuft (Geräte-Manager →
 „Maschine Controller“ → Gerät deinstallieren, Haken „Treiber entfernen“, MK1 neu einstecken). Am Mac spricht der
 Installer die MK1 direkt an (libusb) und braucht keinen Treiber.
 
 Bitte beachten:
-- Mit Re:Connect MK1 läuft die MK1 nicht mehr mit NIs Maschine-Software. Zurück geht es jederzeit mit dem Backup (am Mac).
+- Mit Maschine MK1 - Re:Connect läuft die MK1 nicht mehr mit NIs Maschine-Software. Zurück geht es jederzeit mit dem Backup (am Mac).
 - Die MK1 direkt anschließen (kein Hub) und während des Schreibens (etwa 20 Sekunden) nie abziehen.
 - **Backups können NIs Firmware enthalten. Behalte sie für dich, gib sie nicht weiter.**
 - Abgebrochenes Schreiben: die MK1 meldet sich dann als leerer Cypress-Chip (USB `04b4:8613`). Der Mac-Installer kann
@@ -284,14 +284,14 @@ Bitte beachten:
 **Windows**
 1. NIs Treiber für die Maschine (MK1) von Native Instruments installieren, MK1 einstecken (sie muss noch NIs Firmware
    haben, also mit der Maschine-Software laufen). Maschine und Controller Editor schließen.
-2. `MK1-ReConnect-1.0.0-beta1-Windows.exe` starten. Windows SmartScreen warnt eventuell, weil das Programm nicht
+2. `Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe` starten. Windows SmartScreen warnt eventuell, weil das Programm nicht
    signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
 3. Sprache wählen, Hinweis lesen, **MK1 prüfen** (liest nur, legt das Backup an), dann **Installieren**.
 4. Der Installer legt auch **Re:Edit MK1** auf den Rechner (Startmenü, Desktop, Eintrag unter Apps zum Entfernen).
 5. NIs Treiber entfernen (siehe oben), MK1 ab- und wieder anstecken: sie meldet sich jetzt als „Maschine MK1“.
 
 **macOS**
-1. DMG öffnen und **Re-Connect MK1 Installer** starten. Er ist nicht von Apple beglaubigt: auf älteren macOS
+1. DMG öffnen und **Maschine MK1 - Re-Connect Installer** starten. Er ist nicht von Apple beglaubigt: auf älteren macOS
    Rechtsklick → Öffnen → Öffnen; ab macOS 15 die Meldung schließen, dann Systemeinstellungen → Datenschutz &
    Sicherheit → „Dennoch öffnen“.
 2. MK1 direkt anschließen, Maschine-Software schließen. Zugriff auf „Dokumente“ erlauben, falls gefragt (Backup).

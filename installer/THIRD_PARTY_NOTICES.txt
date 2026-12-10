@@ -1,4 +1,4 @@
-Re:Connect MK1 - Third-party components / Fremde Bestandteile
+Maschine MK1 - Re:Connect - Third-party components / Fremde Bestandteile
 =============================================================
 
 The finished programs (Windows installer, Mac app) contain the following third-party

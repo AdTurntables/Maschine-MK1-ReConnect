@@ -1,4 +1,4 @@
-"""Re:Connect MK1 - Installer fuer die Maschine MK1 (Native Instruments, FX2LP). Spielt die eigene, class-compliant
+"""Maschine MK1 - Re:Connect - Installer fuer die Maschine MK1 (Native Instruments, FX2LP). Spielt die eigene, class-compliant
 Firmware (USB-MIDI, auch am iPad) ins EEPROM und legt den Editor Re:Edit MK1 mit auf den Rechner.
 Vorbild: Re:Connect F1 (installer/reconnect_f1_installer.py).
 
@@ -14,7 +14,7 @@ Weg zur MK1 (tools/mk1io):
 
 Ablauf:
   1. Pruefen: das ganze EEPROM (8 KB) zweimal lesen, IMMER als Backup sichern, Inhalt erkennen (NIs Firmware,
-     Re:Connect MK1 in dieser oder einer anderen Fassung, abgebrochener Schreibvorgang, unbekannt).
+     Maschine MK1 - Re:Connect in dieser oder einer anderen Fassung, abgebrochener Schreibvorgang, unbekannt).
   2. Installieren: Seriennummer der MK1 in die Firmware einsetzen, schreiben (zuerst Seite 0 ungueltig, dann die
      Seiten, Seite 0 zuletzt), zuruecklesen und vergleichen. Weicht etwas ab: automatisch das Backup zurueck.
      Die Re:Edit-Belegung (0x1F60-0x1FFF) bleibt bei einem Update stehen.
@@ -39,7 +39,7 @@ for _p in (os.path.join(_SRC, "tools"), os.path.join(_SRC, "installer")):
 import mk1eeprom  # noqa: E402
 from mk1io import transport  # noqa: E402
 
-PRODUCT = "Re:Connect MK1"
+PRODUCT = "Maschine MK1 - Re:Connect"
 VERSION = "1.0 Beta 1"
 FIRMWARE = "Firmware 7"
 FIRMWARE_REL = ("firmware", "build", "mk1_midi.iic")
@@ -156,7 +156,7 @@ DISCLAIMER = """
 ==============================================================================
   PLEASE READ BEFORE FLASHING
 ==============================================================================
-  Re:Connect MK1 is a private, non-commercial hobby project. Its only purpose
+  Maschine MK1 - Re:Connect is a private, non-commercial hobby project. Its only purpose
   is to keep old but good hardware - the Maschine MK1 - in use with today's
   devices such as the iPad, as a freely mappable USB MIDI controller.
 
@@ -175,7 +175,7 @@ DISCLAIMER_DE = """
 ==============================================================================
   BITTE VOR DEM AUFSPIELEN LESEN
 ==============================================================================
-  Re:Connect MK1 ist ein privates, nicht kommerzielles Hobbyprojekt. Sein
+  Maschine MK1 - Re:Connect ist ein privates, nicht kommerzielles Hobbyprojekt. Sein
   einziger Zweck ist, alte, aber gute Hardware - die Maschine MK1 - mit
   heutigen Geräten wie dem iPad weiter nutzen zu können, als frei belegbaren
   USB-MIDI-Controller.

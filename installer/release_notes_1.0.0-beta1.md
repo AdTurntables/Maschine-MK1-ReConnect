@@ -1,4 +1,4 @@
-**Re:Connect MK1 1.0 Beta 1 – first public test run / erster öffentlicher Testlauf**
+**Maschine MK1 - Re:Connect 1.0 Beta 1 – first public test run / erster öffentlicher Testlauf**
 
 **New: the Maschine MK1 now has its own built-in step sequencer** – 16 tracks × 16 steps, 8 patterns, tempo and
 swing on the knobs, shown on both displays, running inside the MK1 (SHIFT + STEP). On top of that: a driver-free,
@@ -10,8 +10,8 @@ treiberloser, frei belegbarer USB-MIDI-Controller (iPad, Mac, Windows, …) mit 
 
 | File / Datei | |
 |---|---|
-| `MK1-ReConnect-1.0.0-beta1-Windows.exe` | Installer for Windows (with Re:Edit MK1) / Installer für Windows (mit Re:Edit MK1) |
-| `MK1-ReConnect-1.0.0-beta1-Mac.dmg` | Installer for macOS, Apple Silicon + Intel / Installer für macOS |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Windows.exe` | Installer for Windows (with Re:Edit MK1) / Installer für Windows (mit Re:Edit MK1) |
+| `Maschine-MK1-ReConnect-1.0.0-beta1-Mac.dmg` | Installer for macOS, Apple Silicon + Intel / Installer für macOS |
 | `SHA256SUMS.txt` | checksums / Prüfsummen |
 
 **Please read the README first / Bitte zuerst das README lesen** – especially / besonders „Before you start / Bevor du anfängst“:

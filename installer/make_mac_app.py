@@ -1,4 +1,4 @@
-"""Baut die eigenstaendige Mac-App von Re:Connect MK1 (ohne Python- oder Internet-Voraussetzung beim Nutzer).
+"""Baut die eigenstaendige Mac-App von Maschine MK1 - Re:Connect (ohne Python- oder Internet-Voraussetzung beim Nutzer).
 Laeuft unter Windows UND macOS (Vorbild: Re:Connect F1 installer/make_mac_app.py).
 
   python installer/make_mac_app.py                      ZIP bauen (Bausteine laden, SHA-256-Pruefung)
@@ -6,7 +6,7 @@ Laeuft unter Windows UND macOS (Vorbild: Re:Connect F1 installer/make_mac_app.py
   python installer/make_mac_app.py --dirs               zusaetzlich dist_mac/*.app als Ordner (auf macOS Standard)
 
 Ergebnis:
-  release/MK1-ReConnect-<Version>-Mac.zip   mit "Re-Connect MK1 Installer.app", "LIES MICH - READ ME.txt",
+  release/Maschine-MK1-ReConnect-<Version>-Mac.zip   mit "Maschine MK1 - Re-Connect Installer.app", "LIES MICH - READ ME.txt",
                                              THIRD_PARTY_NOTICES.txt, licenses/
 Es gibt nur diese eine App: der Editor "Re-Edit MK1.app" steckt fertig in ihr (Contents/Resources/Re-Edit MK1.app)
 und wird vom Installer nach /Programme kopiert (installer/reedit_install.py).
@@ -43,7 +43,7 @@ sys.path.insert(0, HERE)
 import build_programs as bp  # noqa: E402
 
 ROOT = bp.ROOT
-NAME = "MK1-ReConnect-%s-Mac" % bp.VERSION_TAG
+NAME = "Maschine-MK1-ReConnect-%s-Mac" % bp.VERSION_TAG
 ZIP_OUT = os.path.join(bp.RELEASE, NAME + ".zip")
 VENDOR_DIR = os.path.join(HERE, "mac_vendor")
 DATE = (2026, 12, 8, 0, 0, 0)
@@ -72,8 +72,8 @@ COMMON_WHEELS = ("pyusb-1.3.1-py3-none-any.whl", "importlib_resources-7.1.0-py3-
 PYVER = "3.12"
 
 APPS = [
-    dict(key="installer", bundle="Re-Connect MK1 Installer.app", exe="ReConnectMK1Installer",
-         ident="org.adturntables.reconnect-mk1.installer", name="Re:Connect MK1 Installer",
+    dict(key="installer", bundle="Maschine MK1 - Re-Connect Installer.app", exe="ReConnectMK1Installer",
+         ident="org.adturntables.reconnect-mk1.installer", name="Maschine MK1 - Re:Connect Installer",
          starter=bp.STARTER_INSTALLER, patterns=bp.RES_INSTALLER, log="ReConnect-MK1-Installer.log", tk=True,
          usb=True, background=False),
     # Re:Edit MK1 ist ein lokaler Server, sein Fenster ist Chrome/Edge/Brave im App-Modus: kein eigenes Dock-Symbol
@@ -113,12 +113,12 @@ FOLDER_TEXTS = {
         "The backup of the MK1 EEPROM is kept in your Documents folder.",
 }
 
-README = """Re:Connect MK1 {ver} - macOS
+README = """Maschine MK1 - Re:Connect {ver} - macOS
 =============================
 
 DEUTSCH
-"Re-Connect MK1 Installer" (Apple Silicon und Intel, alles drin - Python, libusb) spielt die eigene Firmware
-Re:Connect MK1 (Firmware 7: class-compliant USB-MIDI, läuft am iPad ohne Treiber) auf die Maschine MK1 und legt
+"Maschine MK1 - Re-Connect Installer" (Apple Silicon und Intel, alles drin - Python, libusb) spielt die eigene Firmware
+Maschine MK1 - Re:Connect (Firmware 7: class-compliant USB-MIDI, läuft am iPad ohne Treiber) auf die Maschine MK1 und legt
 dabei den Editor Re-Edit MK1 nach "Programme".
 1. Den Installer öffnen (direkt aus diesem Fenster oder vorher in "Programme" ziehen).
 2. Er ist nicht von Apple beglaubigt, macOS blockiert deshalb den ersten Start:
@@ -136,8 +136,8 @@ Re-Edit MK1 entfernen: aus "Programme" in den Papierkorb. Backups: ~/Documents/R
 Protokolle: ~/Library/Logs/ReConnect-MK1-Installer.log und ~/Library/Logs/ReEditMK1.log
 
 ENGLISH
-"Re-Connect MK1 Installer" (Apple Silicon and Intel, everything built in - Python, libusb) writes the
-Re:Connect MK1 firmware (firmware 7: class-compliant USB MIDI, works on the iPad without a driver) to the
+"Maschine MK1 - Re-Connect Installer" (Apple Silicon and Intel, everything built in - Python, libusb) writes the
+Maschine MK1 - Re:Connect firmware (firmware 7: class-compliant USB MIDI, works on the iPad without a driver) to the
 Maschine MK1 and puts the Re-Edit MK1 editor into "Applications".
 1. Open the installer (straight from this window, or drag it to "Applications" first).
 2. It is not notarised by Apple, so macOS blocks the first start:

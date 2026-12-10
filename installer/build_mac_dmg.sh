@@ -1,10 +1,10 @@
 #!/bin/sh
-# Baut das Mac-Disk-Image von Re:Connect MK1 (nur auf macOS, braucht hdiutil).
+# Baut das Mac-Disk-Image von Maschine MK1 - Re:Connect (nur auf macOS, braucht hdiutil).
 #
-#   python3 installer/make_mac_app.py      (legt dist_mac/Re-Connect MK1 Installer.app an und release/...-Mac.zip)
-#   sh installer/build_mac_dmg.sh          -> release/MK1-ReConnect-<Version>-Mac.dmg
+#   python3 installer/make_mac_app.py      (legt dist_mac/Maschine MK1 - Re-Connect Installer.app an und release/...-Mac.zip)
+#   sh installer/build_mac_dmg.sh          -> release/Maschine-MK1-ReConnect-<Version>-Mac.dmg
 #
-# Inhalt der DMG: "Re-Connect MK1 Installer.app" (mit dem Editor Re-Edit MK1.app darin, den der Installer nach
+# Inhalt der DMG: "Maschine MK1 - Re-Connect Installer.app" (mit dem Editor Re-Edit MK1.app darin, den der Installer nach
 # /Programme legt), Verknuepfung auf /Applications, "LIES MICH - READ ME.txt", LICENSE.txt, THIRD_PARTY_NOTICES.txt,
 # licenses/. Nicht beglaubigt (beim ersten Start
 # Rechtsklick > Oeffnen bzw. Systemeinstellungen > Datenschutz & Sicherheit > Dennoch oeffnen).
@@ -18,8 +18,8 @@ if [ "$(uname)" != "Darwin" ]; then
 fi
 
 VER="$(python3 -c 'import sys; sys.path.insert(0, "installer"); import build_programs as b; print(b.VERSION_TAG)')"
-APPS="Re-Connect MK1 Installer.app"
-OUT="$ROOT/release/MK1-ReConnect-$VER-Mac.dmg"
+APPS="Maschine MK1 - Re-Connect Installer.app"
+OUT="$ROOT/release/Maschine-MK1-ReConnect-$VER-Mac.dmg"
 
 OLDIFS="$IFS"; IFS="|"
 for a in $APPS; do
@@ -33,7 +33,7 @@ IFS="$OLDIFS"
 
 STAGE="$(mktemp -d -t mk1reconnect_dmg)"
 trap 'rm -rf "$STAGE"' EXIT INT TERM
-VOLDIR="$STAGE/Re-Connect MK1"
+VOLDIR="$STAGE/Maschine MK1 - Re-Connect"
 mkdir -p "$VOLDIR"
 
 IFS="|"
@@ -59,6 +59,6 @@ fi
 
 mkdir -p "$ROOT/release"
 rm -f "$OUT"
-hdiutil create -volname "Re-Connect MK1" -srcfolder "$VOLDIR" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$OUT"
+hdiutil create -volname "Maschine MK1 - Re-Connect" -srcfolder "$VOLDIR" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$OUT"
 hdiutil verify "$OUT"
 echo "Fertig: $OUT ($(du -h "$OUT" | cut -f1))"

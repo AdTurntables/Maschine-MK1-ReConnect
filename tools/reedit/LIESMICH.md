@@ -12,7 +12,7 @@ Aussehen: Entwurf „Studio-Konsole“ aus Figma. Die Gerätezeichnung in `app.j
   `py -3 tools/reedit/baue_exe.py` → `dist/ReEditMK1.exe` (PyInstaller; Zwischendateien in `work/tmp/reedit_exe`).
 - Mit Python auf dem Rechner direkt: `python3 reedit.py` (öffnet Chrome/Edge im App-Modus; `--browser` = normaler Browser,
   `--kein-browser` = nur Server bis Strg+C). Adresse: http://127.0.0.1:8643/ (F1-Re:Edit: 8642).
-- Unter Windows darf NIs Treiber die MK1 nicht festhalten (mit Re:Connect MK1 ist sie ein normales MIDI-Gerät). Andere Programme, die den MIDI-Port
+- Unter Windows darf NIs Treiber die MK1 nicht festhalten (mit Maschine MK1 - Re:Connect ist sie ein normales MIDI-Gerät). Andere Programme, die den MIDI-Port
   „Maschine MK1“ offen haben, vorher schließen (Windows lässt nur ein Programm pro Port zu).
 - Beim ersten „MK1 verbinden“ fragt der Browser, ob die Seite MIDI-Geräte steuern darf (SysEx) – erlauben, sonst geht
   Lesen/Schreiben nicht (der Live-Test schon).

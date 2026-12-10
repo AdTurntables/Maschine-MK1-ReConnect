@@ -1,5 +1,5 @@
-"""Starter fuer das fertige Programm "Re:Connect MK1 Installer": ReConnect-MK1-Installer.exe (Windows, PyInstaller)
-bzw. "Re-Connect MK1 Installer.app" (macOS, python-build-standalone). Vorbild: Re:Connect F1 installer/run_installer.py.
+"""Starter fuer das fertige Programm "Maschine MK1 - Re:Connect Installer": ReConnect-MK1-Installer.exe (Windows, PyInstaller)
+bzw. "Maschine MK1 - Re-Connect Installer.app" (macOS, python-build-standalone). Vorbild: Re:Connect F1 installer/run_installer.py.
 
 Eingefroren werden nur Python und dieser Starter. Installer, Oberflaeche, tools/mk1eeprom.py, tools/mk1pack.py,
 tools/mk1io/ und die Firmware firmware/build/mk1_midi.iic liegen als normale Dateien unter einem Ressourcen-Ordner
@@ -82,11 +82,11 @@ def fail(text):
     try:
         if os.name == "nt":
             import ctypes as c
-            c.windll.user32.MessageBoxW(None, text, "Re:Connect MK1", 0x10)
+            c.windll.user32.MessageBoxW(None, text, "Maschine MK1 - Re:Connect", 0x10)
         elif sys.platform == "darwin":
             import subprocess as sp
             t = '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
-            sp.run(["osascript", "-e", 'display dialog %s with title "Re:Connect MK1" buttons {"OK"} '
+            sp.run(["osascript", "-e", 'display dialog %s with title "Maschine MK1 - Re:Connect" buttons {"OK"} '
                     'default button 1 with icon stop' % t], timeout=600)
     except Exception:                                  # noqa: BLE001
         pass
