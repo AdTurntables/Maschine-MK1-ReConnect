@@ -1,13 +1,13 @@
 <h1 align="center">Maschine MK1 - Re:Connect</h1>
 
-## MK1-Re:Connect
+A new firmware gives the Maschine MK1 two things:
 
-**The Maschine MK1 now has its own built-in step sequencer.** Program beats right on the device: 16 tracks,
+**1. A built-in step sequencer.** Program beats right on the device: 16 tracks,
 16 steps, 8 patterns, tempo and swing on the knobs, everything shown on the two displays. No Maschine software and no
 sequencer app needed: plug the MK1 into an iPad, a Mac or a PC and it plays its patterns as MIDI notes into any app
 that makes sound from MIDI (drum app, synth, DAW).
 
-**On top of that, the MK1 becomes a driver-free, freely assignable USB-MIDI controller** (iPad, Mac, Windows and
+**2. A driver-free, freely assignable USB-MIDI controller** that works class compliant (iPad, Mac, Windows and
 probably Linux and Android). With Re:Edit MK1, a graphical editor, you decide what every pad, button and knob sends.
 The assignment is stored in the MK1 itself.
 
@@ -24,7 +24,7 @@ The assignment is stored in the MK1 itself.
 > **Private hobby project with no commercial background. Not a product of Native Instruments.
 > Use at your own risk, without any warranty.** Current version: **1.0 Beta 1**, a public test run.
 
-## New: the built-in step sequencer
+## The built-in step sequencer
 The original MK1 was only a remote control for NI's Maschine software: without it, it could do nothing. With
 Maschine MK1 - Re:Connect the sequencer runs **inside the MK1**. It sends notes to whatever you plug it into (for example a
 drum app on the iPad, a DAW, or a hardware synth via a USB host), and it keeps running while you switch back to controller mode.
@@ -175,12 +175,14 @@ trademarks of Native Instruments. This project is not affiliated with Native Ins
 <a id="deutsch"></a>
 ## Deutsch
 
-**Die Maschine MK1 hat jetzt einen eigenen, eingebauten Step-Sequencer.** Beats direkt am Gerät programmieren:
+Eine neue Firmware gibt der Maschine MK1 zwei Dinge:
+
+**1. Einen eingebauten Step-Sequencer.** Beats direkt am Gerät programmieren:
 16 Spuren, 16 Schritte, 8 Patterns, Tempo und Swing an den Reglern, alles auf den beiden Displays. Ohne
 Maschine-Software und ohne Sequencer-App: an iPad, Mac oder PC angesteckt spielt die MK1 ihre Patterns als MIDI-Noten
 in jede App, die aus MIDI Klang macht (Drum-App, Synth, DAW).
 
-**Dazu wird die MK1 ein treiberloser, frei belegbarer USB-MIDI-Controller** (iPad, Mac, Windows und wahrscheinlich
+**2. Einen treiberlosen, frei belegbaren USB-MIDI-Controller**, class compliant (iPad, Mac, Windows und wahrscheinlich
 Linux und Android). Mit Re:Edit MK1, einem grafischen Editor, bestimmst du, was jedes Pad, jede Taste und jeder
 Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.
 
@@ -195,7 +197,7 @@ Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.
 > **Privates Hobbyprojekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments.
 > Benutzung auf eigene Gefahr, ohne jede Gewährleistung.** Aktuelle Version: **1.0 Beta 1**, ein öffentlicher Testlauf.
 
-### Neu: der eingebaute Step-Sequencer
+### Der eingebaute Step-Sequencer
 Die originale MK1 war nur eine Fernbedienung für NIs Maschine-Software: ohne sie konnte sie nichts. Mit
 Maschine MK1 - Re:Connect läuft der Sequencer **in der MK1 selbst**. Er schickt die Noten an das, woran du sie ansteckst (zum
 Beispiel eine Drum-App am iPad, eine DAW oder einen Hardware-Synth über einen USB-Host), und er läuft weiter, während du in den

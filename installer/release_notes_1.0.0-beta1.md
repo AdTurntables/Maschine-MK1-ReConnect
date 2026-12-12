@@ -1,12 +1,14 @@
 **Maschine MK1 - Re:Connect 1.0 Beta 1 – first public test run / erster öffentlicher Testlauf**
 
-**New: the Maschine MK1 now has its own built-in step sequencer** – 16 tracks × 16 steps, 8 patterns, tempo and
-swing on the knobs, shown on both displays, running inside the MK1 (SHIFT + STEP). On top of that: a driver-free,
-freely assignable USB-MIDI controller (iPad, Mac, Windows, …) with live displays and the Re:Edit MK1 editor.
+Two things in one new firmware for the Maschine MK1:
+**a built-in step sequencer** – 16 tracks × 16 steps, 8 patterns, tempo and swing on the knobs, shown on both displays,
+running inside the MK1 (SHIFT + STEP) – and **a driver-free, freely assignable, class-compliant USB-MIDI controller**
+(iPad, Mac, Windows, probably Linux and Android) with live displays and the Re:Edit MK1 editor.
 
-**Neu: die Maschine MK1 hat jetzt einen eigenen, eingebauten Step-Sequencer** – 16 Spuren × 16 Schritte, 8 Patterns,
-Tempo und Swing an den Reglern, Anzeige auf beiden Displays, läuft in der MK1 selbst (SHIFT + STEP). Dazu: ein
-treiberloser, frei belegbarer USB-MIDI-Controller (iPad, Mac, Windows, …) mit Live-Displays und dem Editor Re:Edit MK1.
+Zwei Dinge in einer neuen Firmware für die Maschine MK1:
+**ein eingebauter Step-Sequencer** – 16 Spuren × 16 Schritte, 8 Patterns, Tempo und Swing an den Reglern, Anzeige auf
+beiden Displays, läuft in der MK1 selbst (SHIFT + STEP) – und **ein treiberloser, frei belegbarer, class-compliant
+USB-MIDI-Controller** (iPad, Mac, Windows, wahrscheinlich Linux und Android) mit Live-Displays und dem Editor Re:Edit MK1.
 
 | File / Datei | |
 |---|---|
