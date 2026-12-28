@@ -77,7 +77,7 @@ Under **[Releases](../../releases)**:
 | File | What for |
 |---|---|
 | `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe` | **Installer for Windows**: writes the firmware to the MK1 and installs the **Re:Edit MK1** editor on your computer |
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Installer for macOS** (Apple Silicon + Intel): the same, as the app **Maschine MK1 - Re-Connect Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Follows later, not in the release yet.** Installer for macOS (Apple Silicon + Intel): the same, as the app **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | checksums of the files |
 
 There is no separate setup: you download only the installer. It does everything in one go.
@@ -265,7 +265,7 @@ Unter **[Releases](../../releases)**:
 | Datei | Wofür |
 |---|---|
 | `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe` | **Installer für Windows**: spielt die Firmware auf die MK1 und richtet den Editor **Re:Edit MK1** auf dem Rechner ein |
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Installer für macOS** (Apple Silicon + Intel): dasselbe, als App **Maschine MK1 - Re-Connect Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Folgt später, noch nicht im Release.** Installer für macOS (Apple Silicon + Intel): dasselbe, als App **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | Prüfsummen der Dateien |
 
 Es gibt kein eigenes Setup: du lädst nur den Installer. Er erledigt alles in einem Durchgang.
