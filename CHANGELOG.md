@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0 Beta 2 (v1.0.0-beta2)
+
+**English**
+- **Windows: the installer now finds the MK1.** Beta 1 always reported "No MK1 found".
+- Windows now uses the built-in WinUSB driver instead of NI's driver, which does not return the data the installer needs.
+  NI's driver is no longer required. Updates, going back to NI's firmware and the rescue after an interrupted write are now
+  possible on Windows too.
+- The new firmware is started in working memory first; only if it runs there can anything be written.
+- Safer writing: single USB errors are repeated, writing back a backup is retried as well, the window cannot be closed while writing,
+  and after an interrupted write the serial number is taken from the backup.
+- **One button:** "Start installation" does everything in one go: access, check, backup, writing after you confirm, release as
+  MIDI device and a final check. Windows normally asks for administrator rights only once. The single steps are under "Advanced".
+- Clear messages for each situation and a "Copy diagnosis" button.
+
+**Deutsch**
+- **Windows: Der Installer findet die MK1 jetzt.** Beta 1 meldete immer „Keine MK1 gefunden“.
+- Windows nutzt jetzt den eingebauten Treiber WinUSB statt NIs Treiber, der dem Installer die nötigen Daten nicht liefert.
+  NIs Treiber wird nicht mehr gebraucht. Aktualisieren, zurück zu NIs Firmware und die Rettung nach abgebrochenem Schreiben
+  gehen damit auch unter Windows.
+- Die neue Firmware startet zuerst im Arbeitsspeicher; nur wenn sie dort läuft, kann geschrieben werden.
+- Sichereres Schreiben: einzelne USB-Fehler werden wiederholt, auch das Zurückspielen eines Backups, das Fenster lässt sich
+  beim Schreiben nicht schließen, und nach einem Abbruch kommt die Seriennummer aus dem Backup.
+- **Ein Knopf:** „Installation starten“ erledigt alles in einem Zug: Zugriff, Prüfen, Backup, Schreiben nach deiner
+  Bestätigung, Freigeben als MIDI-Gerät und Nachsehen. Windows fragt normalerweise nur einmal nach Adminrechten. Die
+  Einzelschritte liegen unter „Erweitert“.
+- Klare Meldung für jeden Fall und ein Knopf „Diagnose kopieren“.
+
 ## 1.0 Beta 1 (v1.0.0-beta1) – first public test run
 
 **English**

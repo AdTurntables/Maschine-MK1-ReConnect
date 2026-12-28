@@ -74,33 +74,52 @@ def ram_laden(d, image, sleep=time.sleep):
     for adr, daten in saetze:
         for k in range(0, len(daten), 16):
             d.ctrl_transfer(0x40, 0xA0, adr + k, 0, daten[k:k + 16], timeout=2000)
-    d.ctrl_transfer(0x40, 0xA0, 0xE600, 0, b"\x00", timeout=2000)
+    try:
+        d.ctrl_transfer(0x40, 0xA0, 0xE600, 0, b"\x00", timeout=2000)
+    except OSError:
+        pass                    # die Firmware laeuft schon und meldet sich ab; ob sie wirklich da ist, prueft open_dev
 
 
-def open_mk1(firmware, log=print, sleep=time.sleep, wait=20.0):
-    """(mk1eeprom.Mk1, Beschreibung) oder (None, None). firmware: eigenes C2-Image mit Platzhalter (fuer den RAM)."""
-    devs = _find_all()
-    if not devs:
-        return None, None
-    d = devs[0]
-    if d.idVendor == VID and d.bcdDevice == EIGEN_BCD:
-        return mk1eeprom.Mk1(d), "Maschine MK1 - Re:Connect (bcdDevice 0x0010)"
-    serie = device_string(d, d.iSerialNumber) if d.idVendor == VID else None
-    serie = (serie or RAM_SERIE)[:16].ljust(16)
-    was = "leere FX2 (04B4:8613)" if d.idVendor == CY_VID else "NI-Firmware (bcdDevice %#06x)" % d.bcdDevice
-    log("MK1: %s - lade die eigene Firmware in den RAM (das EEPROM bleibt dabei unberührt) ..." % was)
-    ram_laden(d, mk1eeprom.bauen(firmware, serie), sleep)
+def _serial(d):
+    f = getattr(d, "serial", None)                      # WinUSB-Geraet (mk1io.winusb)
+    return f() if callable(f) else device_string(d, d.iSerialNumber)
+
+
+def _dispose(d):
     try:
         import usb.util
         usb.util.dispose_resources(d)
     except Exception:                                   # noqa: BLE001
         pass
+
+
+def open_mk1(firmware, log=print, sleep=time.sleep, wait=20.0):
+    """libusb: (mk1eeprom.Mk1, Beschreibung) oder (None, None). firmware: eigenes C2-Image mit Platzhalter."""
+    devs = _find_all()
+    if not devs:
+        return None, None
+    return open_dev(devs[0], firmware, _find_all, log, sleep, wait)
+
+
+def open_dev(d, firmware, find, log=print, sleep=time.sleep, wait=20.0, on_timeout=None):
+    """Aus einem gefundenen Geraet d ein mk1eeprom.Mk1 machen: laeuft die eigene Firmware nicht schon, sie in den RAM
+    laden und auf die Neuanmeldung warten. find() -> Liste der dann vorhandenen Geraete."""
+    if d.idVendor == VID and d.bcdDevice == EIGEN_BCD:
+        return mk1eeprom.Mk1(d), "Maschine MK1 - Re:Connect (bcdDevice 0x0010)"
+    serie = _serial(d) if d.idVendor == VID else None
+    serie = (serie or RAM_SERIE)[:16].ljust(16)
+    was = "04B4:8613" if d.idVendor == CY_VID else "NI, bcdDevice %#06x" % d.bcdDevice
+    log("MK1 (%s): eigene Firmware in den RAM laden, EEPROM bleibt unberührt / loading own firmware into RAM, EEPROM "
+        "stays untouched ..." % was)
+    ram_laden(d, mk1eeprom.bauen(firmware, serie), sleep)
+    _dispose(d)
     sleep(2.5)
-    end = time.time() + wait
-    while time.time() < end:
-        for d2 in _find_all():
+    for _ in range(max(1, int(wait / 0.5))):
+        for d2 in find():
             if d2.idVendor == VID and d2.bcdDevice == EIGEN_BCD:
-                return mk1eeprom.Mk1(d2), "eigene Firmware im RAM"
+                return mk1eeprom.Mk1(d2), "eigene Firmware im RAM / own firmware in RAM"
         sleep(0.5)
+    if on_timeout:
+        on_timeout()
     raise OSError(0, "Die MK1 hat sich nach dem Laden in den RAM nicht neu gemeldet. USB kurz abziehen und erneut "
                      "versuchen. / The MK1 did not come back after loading into RAM. Unplug USB briefly and retry.")

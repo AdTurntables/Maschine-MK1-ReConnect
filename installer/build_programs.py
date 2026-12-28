@@ -32,9 +32,9 @@ sys.path.insert(0, REEDIT_DIR)
 import baue_exe  # noqa: E402
 
 PRODUCT = "Maschine MK1 - Re:Connect"
-VERSION_TEXT = "1.0 Beta 1"                    # = mk1_installer.VERSION
-VERSION_TAG = "1.0.0-beta1"                    # Dateinamen
-VERSION_NUM = "1.0.0.1"                        # Windows-Dateiversion (4 Zahlen)
+VERSION_TEXT = "1.0 Beta 2"                    # = mk1_installer.VERSION
+VERSION_TAG = "1.0.0-beta2"                    # Dateinamen
+VERSION_NUM = "1.0.0.2"                        # Windows-Dateiversion (4 Zahlen)
 REPO_URL = "https://github.com/AdTurntables/Maschine-MK1-ReConnect"
 DIST = os.path.join(ROOT, "dist")              # ReEditMK1.exe (baue_exe.py)
 DIST_WIN = os.path.join(ROOT, "dist_win")

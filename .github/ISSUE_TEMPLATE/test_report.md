@@ -11,7 +11,7 @@ Danke fürs Testen! Bitte melde jeden Test, auch einen erfolgreichen.
 **Bitte keine Backups (`*.mk1backup`) oder Firmware-Dateien anhängen. Sie enthalten NIs Firmware.**
 
 ### Version
-<!-- e.g. 1.0 Beta 1 / z. B. 1.0 Beta 1 -->
+<!-- e.g. 1.0 Beta 2 / z. B. 1.0 Beta 2 -->
 
 
 ### Operating system / Betriebssystem
@@ -35,3 +35,7 @@ Danke fürs Testen! Bitte melde jeden Test, auch einen erfolgreichen.
 <!-- Works / does not work, error messages (copy the text), what the MK1 shows.
      Geht / geht nicht, Fehlermeldungen (Text kopieren), was die MK1 anzeigt. -->
 
+
+### Diagnosis / Diagnose
+<!-- Windows installer: "Copy diagnosis" on the Install page, paste here.
+     Windows-Installer: „Diagnose kopieren“ auf der Seite „Installieren“, hier einfügen. -->

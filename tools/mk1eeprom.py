@@ -130,7 +130,7 @@ class Mk1:
 
     def i2c_schreiben(self, adr7, daten):
         self.d.ctrl_transfer(0x40, 0x58, adr7, 0, bytes(daten), timeout=3000)
-        return bytes(self.d.ctrl_transfer(0xC0, 0x5C, 0, 0, 1, timeout=1000))[0] == 1
+        return bytes(self.d.ctrl_transfer(0xC0, 0x5C, 0, 0, 1, timeout=1000)) == b"\x01"
 
     def i2c_lesen(self, adr7, n):
         return bytes(self.d.ctrl_transfer(0xC0, 0x59, adr7, 0, n, timeout=3000))
@@ -140,18 +140,23 @@ class Mk1:
         while len(out) < n:
             a = start + len(out)
             k = min(stueck, n - len(out))
-            for _ in range(5):
-                if self.i2c_schreiben(EE_ADR, [a >> 8, a & 0xFF]):
-                    b = self.i2c_lesen(EE_ADR, k)
-                    if len(b) == k:
-                        out += b
-                        break
+            grund = ''
+            for v in range(5):                          # Adresse setzen + lesen darf beliebig wiederholt werden
+                try:
+                    if self.i2c_schreiben(EE_ADR, [a >> 8, a & 0xFF]):
+                        b = self.i2c_lesen(EE_ADR, k)
+                        if len(b) == k:
+                            out += b
+                            break
+                except OSError as e:                    # einzelner USB-Fehler
+                    grund = ' (%s)' % e
+                    time.sleep(0.05 * v)
                 time.sleep(0.01)
             else:
-                raise Fehler('EEPROM-Lesen bei %#06x fehlgeschlagen' % a)
+                raise Fehler('EEPROM-Lesen bei %#06x fehlgeschlagen%s' % (a, grund))
         return bytes(out)
 
-    def ee_warten(self, ms=50):
+    def ee_warten(self, ms=200):
         """ACK-Polling: EEPROM antwortet erst nach dem internen Schreibzyklus (max. 5 ms)."""
         ende = time.time() + ms / 1000
         while time.time() < ende:
@@ -162,12 +167,17 @@ class Mk1:
 
     def ee_seite(self, adr, daten):
         assert adr % SEITE == 0 and len(daten) == SEITE
-        for _ in range(3):
-            if self.i2c_schreiben(EE_ADR, bytes([adr >> 8, adr & 0xFF]) + bytes(daten)) and self.ee_warten():
-                if self.ee_lesen(adr, SEITE, SEITE) == bytes(daten):
-                    return
+        grund = 'Schreibschutz?'
+        for v in range(4):                              # dieselbe Seite noch einmal zu schreiben ist unschaedlich
+            try:
+                if self.i2c_schreiben(EE_ADR, bytes([adr >> 8, adr & 0xFF]) + bytes(daten)) and self.ee_warten():
+                    if self.ee_lesen(adr, SEITE, SEITE) == bytes(daten):
+                        return
+            except (OSError, Fehler) as e:
+                grund = str(e)
+                time.sleep(0.1 * v)
             time.sleep(0.02)
-        raise Fehler('Seite %#06x ließ sich nicht schreiben/prüfen (Schreibschutz?)' % adr)
+        raise Fehler('Seite %#06x ließ sich nicht schreiben/prüfen (%s)' % (adr, grund))
 
 
 def ziel_bauen(img, alt):
