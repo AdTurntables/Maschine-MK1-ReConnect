@@ -76,6 +76,14 @@ G = {
                       "not unplug the cable meanwhile."),
     "r_abbruch": ("Abgebrochen. In der MK1 wurde nichts geändert.", "Cancelled. Nothing was changed in the MK1."),
     "h_abbruch": ("Zum normalen Benutzen die MK1 einmal neu einstecken.", "For normal use, plug the MK1 in again once."),
+    "f_probe": ("Zuerst ohne Schreiben ausprobieren: Nein wählen und die MK1 angesteckt lassen. Unsere Firmware läuft dann bis "
+                "zum Abziehen nur im Arbeitsspeicher. Pads, Tasten, Regler und Displays prüfen, dann neu starten.",
+                "To try it without writing first: choose No and leave the MK1 plugged in. Our firmware then runs in working "
+                "memory only, until you unplug it. Check pads, buttons, knobs and displays, then start again."),
+    "h_probe": ("Unsere Firmware läuft jetzt bis zum Abziehen im Arbeitsspeicher. Pads, Tasten, Regler und Displays "
+                "ausprobieren. Nach dem Abziehen ist die MK1 wie vorher.",
+                "Our firmware now runs in working memory until you unplug the MK1. Try pads, buttons, knobs and displays. "
+                "After unplugging, the MK1 is as before."),
     "h_abbruch_ni": ("NIs Treiber wurde entfernt. Für die Maschine-Software bitte neu installieren, dann die MK1 neu einstecken.",
                      "NI's driver was removed. For the Maschine software please reinstall it, then plug the MK1 in again."),
     "r_fehler": ("Das hat nicht geklappt.", "That did not work."),
@@ -642,6 +650,7 @@ class App:
         if self.ni_weg and not self.dialog(self.g("e_ni")):
             return
         self.ergebnis, self.answers, self.inst.angefangen = "laeuft gerade", {}, False
+        self.inst.hinweis = ""
         self.bar["value"] = 0
         self.b_go.configure(state="disabled", bg=PANEL2)
         self.b_rs.configure(state="disabled")
@@ -654,10 +663,14 @@ class App:
                                      lambda stufe: self.q.put(("stufe", stufe)))
         self.work(lambda: self.lauf.run(self.ni_weg), self._fertig)
 
+    def _mit_hinweis(self, text, *mehr):
+        """Vor jeder Schreibfrage: Hinweis, wenn die NI-Fassung in der MK1 noch nicht am Geraet erprobt ist."""
+        return "\n\n".join((self.inst.hinweis,) + mehr + (text,)) if self.inst.hinweis else text
+
     def _freigabe(self, kind):
         """Aus dem Arbeitsthread: Das Fenster fragt; erst sein Ja hinterlegt die Freigabe (siehe quit)."""
         e, res = threading.Event(), []
-        self.q.put(("freigabe", (self.g("f_" + kind) % self.zi.PRODUCT, res, e)))
+        self.q.put(("freigabe", (self._mit_hinweis(self.g("f_" + kind) % self.zi.PRODUCT, self.g("f_probe")), res, e)))
         e.wait()
         return bool(res and res[0])
 
@@ -694,7 +707,10 @@ class App:
         self.b_go.configure(text=self.g("e_again"), state="normal", bg=ACC)
         if self.ergebnis == "abbruch":
             self.res.configure(text=self.g("r_abbruch"), fg=ACC2)
-            self.hint.configure(text=self.g("h_abbruch_ni" if self.ni_weg and not self.zi.ni_packages() else "h_abbruch"))
+            hinweise = [self.g("h_probe")] if self.inst.hinweis else []
+            if self.ni_weg and not self.zi.ni_packages():
+                hinweise.append(self.g("h_abbruch_ni"))
+            self.hint.configure(text="\n".join(hinweise) or self.g("h_abbruch"))
         elif self.inst.angefangen and (self.inst.need_usb or self.inst.need_replug):
             self.kind = self._fehler_kind()             # Schreiben gestoert: die Einzelschritte zum Retten zeigen
             text = self.last_line
@@ -894,7 +910,7 @@ class App:
         self.next_on("disabled")
 
     def run_install(self):
-        if self.busy or not self.dialog(self.g("inst_confirm") % self.zi.PRODUCT):
+        if self.busy or not self.dialog(self._mit_hinweis(self.g("inst_confirm") % self.zi.PRODUCT)):
             return
         self.answers = {"disclaimer": bool(self.accepted and self.accepted.get()), "confirm": True}
         self.b_inst.configure(state="disabled", bg=PANEL2)

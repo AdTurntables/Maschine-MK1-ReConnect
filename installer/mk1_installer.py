@@ -49,12 +49,14 @@ import mk1eeprom  # noqa: E402
 from mk1io import transport  # noqa: E402
 
 PRODUCT = "Maschine MK1 - Re:Connect"
-VERSION = "1.0 Beta 2"
+VERSION = "1.0 Beta 3"
 FIRMWARE = "Firmware 7"
 FIRMWARE_REL = ("firmware", "build", "mk1_midi.iic")
 FIRMWARE_SHA = "26d0c16d983467e7d2518638ec2d92dd4e1266f5a30babc67178da424bc4714b"
 GROESSE, SEITE = mk1eeprom.GROESSE, mk1eeprom.SEITE
 KINDS_RESTORE = ("ni", "eigen", "ziel")
+NI_GETESTET = (0x000D,)                                 # NI-Fassungen im EEPROM, mit denen das Installieren am Geraet lief
+NI_NEUER = (0x0012,)                                    # neuer als FW 17 aus NIs Treiber, im EEPROM gesehen (GitHub-Issue 1)
 EIGEN, NI_RAM = 0x0010, 0x0011                           # bcdDevice: eigene Firmware / FW 17 aus NIs Treiber
 
 # --------------------------------------------------------------------------------------------- Texte
@@ -186,9 +188,12 @@ T = {
     "k_ziel": ("%s mit %s (Seriennummer %s)", "%s with %s (serial number %s)"),
     "k_eigen": ("%s, andere Fassung (Seriennummer %s)", "%s, different build (serial number %s)"),
     "k_abgebrochen": ("unterbrochener Schreibvorgang (Seite 0 leer)", "interrupted write (page 0 empty)"),
-    "k_unbekannt": ("unbekannter Inhalt (SHA-256 %s...)", "unknown content (SHA-256 %s...)"),
+    "k_unbekannt": ("unbekannter Inhalt (SHA-256 %s..., Kopf %s, Version %s, Seriennummer %s)",
+                    "unknown content (SHA-256 %s..., header %s, version %s, serial number %s)"),
     "fw_is": ("In der MK1: %s", "In the MK1: %s"),
     "v_ok": ("Die MK1 ist geeignet. %s kann installiert werden.", "The MK1 is suitable. %s can be installed."),
+    "ni_neu": ("In deiner MK1 steckt NIs Firmware %d. Damit ist die Installation noch nicht an einer echten MK1 getestet.",
+               "Your MK1 contains NI's firmware %d. Installing over it has not been tested on a real MK1 yet."),
     "v_done": ("%s ist schon installiert.", "%s is already installed."),
     "v_update": ("Eine andere Fassung von %s ist installiert. Installieren bringt %s; deine Belegung aus Re:Edit bleibt.",
                  "A different build of %s is installed. Installing brings %s; your Re:Edit mapping stays."),
@@ -323,6 +328,19 @@ def descriptor_bcd(img):
         return None
     i = m.start()
     return img[i + 12] | (img[i + 13] << 8)
+
+
+def hinweis_version(raw):
+    """Hinweis, wenn im EEPROM eine NI-Fassung steckt, mit der das Installieren am Geraet noch nicht erprobt ist, sonst ''."""
+    bcd = descriptor_bcd(bytes(raw)[:mk1eeprom.BELEGUNG])
+    return "" if bcd is None or bcd in NI_GETESTET or bcd == EIGEN else t("ni_neu", bcd)
+
+
+def unbekannt_text(raw):
+    """Woran die Erkennung scheitert - fuer Rueckmeldungen, ohne Seriennummer und ohne Inhalt."""
+    bcd = descriptor_bcd(raw[:mk1eeprom.BELEGUNG])
+    return t("k_unbekannt", sha256(raw)[:16], "%02X" % raw[0] if raw else "-", "-" if bcd is None else bcd,
+             ("gefunden", "found")[LANG] if serial_from(raw) else ("fehlt", "missing")[LANG])
 
 
 def default_backup_dir():
@@ -684,6 +702,7 @@ class Installer:
         self.writing = False                            # GUI: jetzt nicht schliessen
         self.angefangen = False                         # der letzte install()-Aufruf hat zu schreiben begonnen
         self.weg = False                                # beim letzten Oeffnen war keine MK1 da
+        self.hinweis = ""                               # GUI: Hinweis vor dem Schreiben (NI-Fassung noch nicht erprobt)
         self.gefuehrt = False                           # der gefuehrte Ablauf gibt die MK1 selbst frei
 
     def target(self, serie):
@@ -736,7 +755,7 @@ class Installer:
         """(Art, Text). Art: ni | ziel | eigen | abgebrochen | unbekannt"""
         raw = bytes(raw)
         if len(raw) != GROESSE:
-            return "unbekannt", t("k_unbekannt", sha256(raw)[:16])
+            return "unbekannt", unbekannt_text(raw)
         serie = serial_from(raw)
         if raw[:SEITE] == b"\xFF" * SEITE:
             return "abgebrochen", t("k_abgebrochen")
@@ -753,11 +772,11 @@ class Installer:
                 return "ziel", t("k_ziel", PRODUCT, FIRMWARE, serie.strip())
             return "eigen", t("k_eigen", PRODUCT, serie.strip())
         # NIs Firmware (FW 13 hat einen Satz mit 4510 Byte, den c2_saetze ablehnt): C2-Kopf, Device-Deskriptor
-        # 17CC:0808 mit bcdDevice < 0x10 im Firmware-Teil und eine Seriennummer
+        # 17CC:0808 mit bcdDevice < 0x10 oder einer bekannten neueren Fassung im Firmware-Teil und eine Seriennummer
         bcd = descriptor_bcd(raw[:mk1eeprom.BELEGUNG])
-        if not eigen and raw[0] == 0xC2 and bcd is not None and bcd < 0x0010 and serie:
+        if not eigen and raw[0] == 0xC2 and bcd is not None and (bcd < 0x0010 or bcd in NI_NEUER) and serie:
             return "ni", t("k_ni", bcd, serie.strip())
-        return "unbekannt", t("k_unbekannt", sha256(raw)[:16])
+        return "unbekannt", unbekannt_text(raw)
 
     # --- Backup
     def save_backup(self, raw):
@@ -800,6 +819,9 @@ class Installer:
             say("v_no")
         else:
             say("v_ok", PRODUCT)
+        self.hinweis = hinweis_version(raw) if kind == "ni" else ""
+        if self.hinweis:
+            print(self.hinweis)
         if kind not in ("eigen", "ziel"):
             say("ram_note", PRODUCT)
         return kind, text, raw
@@ -934,6 +956,9 @@ class Installer:
                 say("changed")
                 return False
             serie = serial_from(raw)
+            self.hinweis = hinweis_version(raw) if kind == "ni" else ""
+            if self.hinweis and not self.gefuehrt:      # im gefuehrten Ablauf steht er schon in der Frage davor
+                print(self.hinweis)
             if kind == "abgebrochen":
                 alt = self._serie_aus_backup()
                 if serie and alt and alt != serie:      # kaputte Seriennummer nicht dauerhaft uebernehmen

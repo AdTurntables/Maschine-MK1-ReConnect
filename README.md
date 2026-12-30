@@ -22,7 +22,7 @@ The assignment is stored in the MK1 itself.
 *[Deutsche Version weiter unten](#deutsch)*
 
 > **Private hobby project with no commercial background. Not a product of Native Instruments.
-> Use at your own risk, without any warranty.** Current version: **1.0 Beta 2**, a public test run.
+> Use at your own risk, without any warranty.** Current version: **1.0 Beta 3**, a public test run.
 
 ## The built-in step sequencer
 The original MK1 was only a remote control for NI's Maschine software: without it, it could do nothing. With
@@ -67,6 +67,7 @@ After the Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2
 - LEDs: buttons light while pressed, pads with their velocity; your software can set every LED via MIDI
 - Both displays work on their own: last pad, note and velocity, last button, Volume/Tempo/Swing, the last MIDI message
   from your software, K1–K8 as bars
+- Not included: aftertouch, and MIDI over the DIN sockets (USB only)
 - Start screen "Maschine | Re:Connect" when plugged in
 - The firmware is completely new and our own (C for the 8051 in the MK1's Cypress FX2LP). It contains no code from
   Native Instruments.
@@ -76,8 +77,8 @@ Under **[Releases](../../releases)**:
 
 | File | What for |
 |---|---|
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe` | **Installer for Windows**: writes the firmware to the MK1 and installs the **Re:Edit MK1** editor on your computer |
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Follows later, not in the release yet.** Installer for macOS (Apple Silicon + Intel): the same, as the app **Maschine MK1 - Re-Connect Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta3-Windows.exe` | **Installer for Windows**: writes the firmware to the MK1 and installs the **Re:Edit MK1** editor on your computer |
+| `Maschine-MK1-ReConnect-1.0.0-beta3-Mac.dmg` | **Follows later, not in the release yet.** Installer for macOS (Apple Silicon + Intel): the same, as the app **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | checksums of the files |
 
 There is no separate setup: you download only the installer. It does everything in one go.
@@ -112,6 +113,10 @@ Keep in mind:
 - Connect the MK1 directly (no hub). **Never unplug it, switch off the computer or let it go to sleep while writing (about 20
   seconds).** An interrupted write leaves the MK1 unable to start, and the way back below is untested.
 - **Backups may contain NI's firmware. Keep them for yourself, do not share them.**
+- MK1s with NI's firmware 13 are tested. There are also MK1s with firmware 18: the installer accepts them. On one of them the
+  new firmware ran from working memory without problems, but installing over firmware 18 has not been tried yet. It tells you before writing and offers a trial without writing: choose "No", leave the MK1 plugged in
+  and check pads, buttons, knobs and displays. After unplugging, the MK1 is as before.
+  If NI's driver was removed, reinstall it for the Maschine software.
 - Interrupted write: leave the MK1 plugged in, start the installer again and use "Advanced" > "Write back a backup". If it was unplugged,
   it shows up as an empty Cypress chip (USB `04b4:8613`); the installer can then start it again the same way. This rescue
   has not been tried on a device yet.
@@ -119,7 +124,7 @@ Keep in mind:
 ## Installation
 **Windows**
 1. Close Maschine and Controller Editor, plug in the MK1 directly.
-2. Start `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe`. Windows SmartScreen may warn because the program is not signed:
+2. Start `Maschine-MK1-ReConnect-1.0.0-beta3-Windows.exe`. Windows SmartScreen may warn because the program is not signed:
    "More info" → "Run anyway".
 3. Choose your language, read the note, press **Start installation** and confirm the Windows question. If NI's driver is
    installed, the installer first asks to remove it and then tells you to unplug the MK1 and plug it in again.
@@ -209,7 +214,7 @@ Regler sendet. Die Belegung wird in der MK1 selbst gespeichert.
 | **Installer** | **Windows 11: an meiner eigenen MK1 getestet** (28.12.2026): Prüfen und Backup, zurück zu NIs Firmware, von dort zu Re:Connect, als MIDI-Gerät freigeben. Auch mit installiertem NI-Treiber 3.0.1 getestet, von „Installation starten“ bis „Fertig“ in einem Zug. **Nicht getestet: die Rettung nach abgebrochenem Schreiben**, Windows 10 und der Mac-Installer. Bitte [Bevor du anfängst](#bevor-du-anfängst) lesen. |
 
 > **Privates Hobbyprojekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments.
-> Benutzung auf eigene Gefahr, ohne jede Gewährleistung.** Aktuelle Version: **1.0 Beta 2**, ein öffentlicher Testlauf.
+> Benutzung auf eigene Gefahr, ohne jede Gewährleistung.** Aktuelle Version: **1.0 Beta 3**, ein öffentlicher Testlauf.
 
 ### Der eingebaute Step-Sequencer
 Die originale MK1 war nur eine Fernbedienung für NIs Maschine-Software: ohne sie konnte sie nichts. Mit
@@ -255,6 +260,7 @@ Traktor Kontrol Z2 ([Z2-Re:Connect](https://github.com/AdTurntables/Z2-ReConnect
 - LEDs: Tasten leuchten beim Drücken, Pads mit ihrer Velocity; deine Software kann jede LED per MIDI setzen
 - Beide Displays arbeiten selbstständig: letztes Pad mit Note und Velocity, letzte Taste, Volume/Tempo/Swing, die
   letzte MIDI-Nachricht deiner Software, K1–K8 als Balken
+- Nicht enthalten: Aftertouch und MIDI über die DIN-Buchsen (nur USB)
 - Startbild „Maschine | Re:Connect“ beim Einstecken
 - Die Firmware ist komplett neu und eigen (C für den 8051 im Cypress FX2LP der MK1). Sie enthält keinen Code von
   Native Instruments.
@@ -264,8 +270,8 @@ Unter **[Releases](../../releases)**:
 
 | Datei | Wofür |
 |---|---|
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe` | **Installer für Windows**: spielt die Firmware auf die MK1 und richtet den Editor **Re:Edit MK1** auf dem Rechner ein |
-| `Maschine-MK1-ReConnect-1.0.0-beta2-Mac.dmg` | **Folgt später, noch nicht im Release.** Installer für macOS (Apple Silicon + Intel): dasselbe, als App **Maschine MK1 - Re-Connect Installer** |
+| `Maschine-MK1-ReConnect-1.0.0-beta3-Windows.exe` | **Installer für Windows**: spielt die Firmware auf die MK1 und richtet den Editor **Re:Edit MK1** auf dem Rechner ein |
+| `Maschine-MK1-ReConnect-1.0.0-beta3-Mac.dmg` | **Folgt später, noch nicht im Release.** Installer für macOS (Apple Silicon + Intel): dasselbe, als App **Maschine MK1 - Re-Connect Installer** |
 | `SHA256SUMS.txt` | Prüfsummen der Dateien |
 
 Es gibt kein eigenes Setup: du lädst nur den Installer. Er erledigt alles in einem Durchgang.
@@ -300,6 +306,10 @@ Bitte beachten:
 - Die MK1 direkt anschließen (kein Hub). **Während des Schreibens (etwa 20 Sekunden) nie abziehen, den Rechner nicht
   ausschalten und nicht schlafen lassen.** Nach einem Abbruch startet die MK1 nicht mehr, und der Rückweg unten ist ungetestet.
 - **Backups können NIs Firmware enthalten. Behalte sie für dich, gib sie nicht weiter.**
+- MK1 mit NIs Firmware 13 sind getestet. Es gibt auch MK1 mit Firmware 18: Der Installer nimmt sie an. An einer davon lief
+  die neue Firmware aus dem Arbeitsspeicher ohne Probleme, das Installieren über Firmware 18 ist aber noch nicht erprobt. Er sagt es vor dem Schreiben und bietet eine Probe ohne Schreiben an: „Nein“ wählen, die MK1 angesteckt
+  lassen und Pads, Tasten, Regler und Displays prüfen. Nach dem Abziehen ist die MK1 wie
+  vorher. Wurde NIs Treiber entfernt, für die Maschine-Software neu installieren.
 - Abgebrochenes Schreiben: die MK1 angesteckt lassen, den Installer neu starten und „Erweitert“ > „Backup zurückspielen“ nehmen. Wurde sie
   abgezogen, meldet sie sich als leerer Cypress-Chip (USB `04b4:8613`); der Installer kann sie dann auf demselben Weg
   wieder starten. Diese Rettung ist am Gerät noch nicht erprobt.
@@ -307,7 +317,7 @@ Bitte beachten:
 ### Installation
 **Windows**
 1. Maschine und Controller Editor schließen, MK1 direkt anstecken.
-2. `Maschine-MK1-ReConnect-1.0.0-beta2-Windows.exe` starten. Windows SmartScreen warnt eventuell, weil das Programm nicht
+2. `Maschine-MK1-ReConnect-1.0.0-beta3-Windows.exe` starten. Windows SmartScreen warnt eventuell, weil das Programm nicht
    signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
 3. Sprache wählen, Hinweis lesen, **Installation starten** drücken und die Windows-Frage bestätigen. Ist NIs Treiber
    installiert, fragt der Installer zuerst, ob er ihn entfernen darf, und sagt dir dann, wann du die MK1 ab- und wieder

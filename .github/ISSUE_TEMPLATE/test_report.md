@@ -11,7 +11,7 @@ Danke fürs Testen! Bitte melde jeden Test, auch einen erfolgreichen.
 **Bitte keine Backups (`*.mk1backup`) oder Firmware-Dateien anhängen. Sie enthalten NIs Firmware.**
 
 ### Version
-<!-- e.g. 1.0 Beta 2 / z. B. 1.0 Beta 2 -->
+<!-- e.g. 1.0 Beta 3 / z. B. 1.0 Beta 3 -->
 
 
 ### Operating system / Betriebssystem

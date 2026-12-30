@@ -2,7 +2,7 @@
 
 Ein Programm pro System, wie bei Re:Connect F1: Es spielt die eigene Firmware (Firmware 7,
 `firmware/build/mk1_midi.iic`, SHA-256 `26d0c16d…`) ins EEPROM der Maschine MK1 und richtet den Editor Re:Edit MK1
-mit ein. Stand 1.0 Beta 2: **an einer MK1 unter Windows 11 getestet** (28.12.2026: prüfen, NI zurück, Firmware 7 installieren, freigeben); auch mit NIs Treiber 3.0.1; offen: Rettung nach Abbruch, Windows 10, Mac.
+mit ein. Stand 1.0 Beta 3 (NIs Firmware 18 wird erkannt; dort lief Firmware 7 im RAM, Schreiben noch nicht getestet): **an einer MK1 unter Windows 11 getestet** (28.12.2026: prüfen, NI zurück, Firmware 7 installieren, freigeben); auch mit NIs Treiber 3.0.1; offen: Rettung nach Abbruch, Windows 10, Mac.
 
 | Ergebnis | Inhalt |
 |---|---|

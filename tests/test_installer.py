@@ -170,6 +170,44 @@ class InstallerTests(unittest.TestCase):
         self.assertIs(inst.install(), False)
         self.assertEqual(sim.schreibvorgaenge, 0)
 
+    def test_ni_versionen(self):
+        """FW 13 (eigene MK1) und FW 18 (Issue 1) sind NI, alles andere ab 0x10 bleibt gesperrt."""
+        inst = self.inst(None)
+        for bcd, art in ((0x000D, "ni"), (0x0012, "ni"), (0x0010, "unbekannt"), (0x0011, "unbekannt"), (0x0013, "unbekannt"),
+                         (0x0112, "unbekannt")):
+            self.assertEqual(inst.classify(ni_image(bcd=bcd))[0], art, hex(bcd))
+        self.assertEqual(inst.classify(ni_image("XX-test1234     ", 0x0012))[0], "unbekannt")
+        kein_c2 = b"\xC0" + ni_image(bcd=0x0012)[1:]
+        self.assertEqual(inst.classify(kein_c2)[0], "unbekannt")
+
+    def test_unbekannt_nennt_den_grund_ohne_seriennummer(self):
+        inst = self.inst(None)
+        zi.LANG = 1
+        text = inst.classify(ni_image(bcd=0x0013))[1]
+        self.assertIn("header C2, version 19, serial number found", text)
+        self.assertNotIn("test1234", text)
+        self.assertIn("header 55, version -, serial number missing", inst.classify(b"\x55" * 8192)[1])
+
+    def test_ni_18_installieren_und_zurueck(self):
+        ni = ni_image(bcd=0x0012)
+        sim = Sim(ni)
+        inst = self.inst(opener_vendor(sim))
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            self.assertEqual(inst.check()[0], "ni")
+        self.assertIn(zi.t("ni_neu", 18), o.getvalue())
+        inst.ask = lambda _p, key=None: self.fail("gefragt ohne Hinweis") if zi.t("ni_neu", 18) not in o.getvalue() else ja(_p, key)
+        inst.ask.keyed = True
+        with contextlib.redirect_stdout(io.StringIO()) as o:    # auch ohne Pruefen davor: Hinweis vor der Schreibfrage
+            self.assertIs(inst.install(), True)
+        self.assertEqual((inst.check()[0], inst.hinweis, zi.serial_from(bytes(sim.m))), ("ziel", "", SERIE))
+        backup = [p for p in inst.backups() if open(p, "rb").read() == ni][0]
+        self.assertIs(inst.restore(backup), True)
+        self.assertEqual(bytes(sim.m), ni)
+
+    def test_hinweis_nur_bei_ungetesteter_version(self):
+        for inhalt, hinweis in ((ni_image(), ""), (ni_image(bcd=0x0012), zi.t("ni_neu", 18)), (b"\xFF" * 8192, "")):
+            self.assertEqual(zi.hinweis_version(inhalt), hinweis)
+
     def test_abgebrochen_wird_repariert(self):
         ni = bytearray(ni_image())
         ni[:32] = b"\xFF" * 32
@@ -770,7 +808,8 @@ class GefuehrtTests(unittest.TestCase):
         g, weg = drv.g[0], []
 
         def rom():
-            return 0x0010 if g.sim.m[:32] != b"\xff" * 32 and self.inst.classify(bytes(g.sim.m))[0] in ("ziel", "eigen") else 0x000D
+            return 0x0010 if g.sim.m[:32] != b"\xff" * 32 and self.inst.classify(bytes(g.sim.m))[0] in ("ziel", "eigen") \
+                else zi.descriptor_bcd(bytes(g.sim.m)) or 0x000D
 
         def meld(stufe):
             self.stufen.append(stufe)
@@ -815,6 +854,22 @@ class GefuehrtTests(unittest.TestCase):
         drv = DrvSim([UsbGeraet(0x17CC, 0x0808, 0x000D)], "")
         self.assertEqual(self.lauf(drv, ni_weg=False), "laeuft")
         self.assertEqual(self.stufen, ["zugriff", "pruefen", "schreiben", "freigeben", "replug2", "anstecken2"])
+
+    def test_ni_18_in_einem_zug(self):
+        """Issue 1: MK1 mit FW 18 im EEPROM, mit und ohne NIs Treiber (der laedt bei ihr nichts, weil 18 > 17)."""
+        for dienst, pakete in (("gbxusb_svc", ["gbxusb.inf", "gbxavs.inf"]), ("", [])):
+            g = UsbGeraet(0x17CC, 0x0808, 0x0012, ni_image(bcd=0x0012))
+            drv = DrvSim([g], dienst, pakete)
+            self.assertEqual(self.lauf(drv, ni_weg=bool(pakete)), "laeuft")
+            self.assertEqual((self.art(drv), drv.service, drv.pakete, self.gefragt), ("ziel", "usbccgp", [], [("ni", 0)]))
+
+    def test_ni_18_nein_laesst_die_firmware_im_ram_laufen(self):
+        """Ausprobieren ohne Schreiben: nach dem Nein laeuft unsere Firmware am normalen Treiber weiter."""
+        g = UsbGeraet(0x17CC, 0x0808, 0x0012, ni_image(bcd=0x0012))
+        drv = DrvSim([g], "")
+        self.assertEqual(self.lauf(drv, freigabe=False), "abbruch")
+        self.assertEqual((g.sim.schreibvorgaenge, g.bcdDevice, drv.service), (0, 0x0010, "usbccgp"))
+        self.assertIn(zi.t("ni_neu", 18), self.text)
 
     def test_nein_schreibt_nichts_und_loest_den_zugriff(self):
         drv = DrvSim([UsbGeraet(0x17CC, 0x0808, 0x000D)], "")

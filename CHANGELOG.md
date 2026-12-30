@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0 Beta 3 (v1.0.0-beta3)
+
+**English**
+- **MK1s with NI's firmware 18 are recognized.** Beta 2 stopped with "unknown content" and wrote nothing. On one such MK1
+  (Windows 10) the new firmware already ran from working memory: MIDI, displays and sequencer work. Writing it to such an MK1 is
+  not tested yet; the installer says so before writing and offers a trial without writing.
+- If the content is unknown, the message and the copied diagnosis now say why (without serial number or firmware).
+- Known limits: the pads send velocity but no aftertouch, and the DIN MIDI sockets are not used (MIDI over USB only).
+
+**Deutsch**
+- **MK1 mit NIs Firmware 18 werden erkannt.** Beta 2 brach mit „unbekannter Inhalt“ ab und schrieb nichts. An einer solchen
+  MK1 (Windows 10) lief die neue Firmware schon aus dem Arbeitsspeicher: MIDI, Displays und Sequencer gehen. Das Schreiben ist an
+  so einer MK1 noch nicht getestet; der Installer sagt das vorher und bietet eine Probe ohne Schreiben an.
+- Ist der Inhalt unbekannt, nennen Meldung und kopierte Diagnose jetzt den Grund (ohne Seriennummer und Firmware).
+- Bekannte Grenzen: Die Pads senden Velocity, aber kein Aftertouch, und die DIN-MIDI-Buchsen werden nicht genutzt (MIDI nur über USB).
+
 ## 1.0 Beta 2 (v1.0.0-beta2)
 
 **English**

@@ -2,7 +2,7 @@
 # der Installer spielt die Firmware auf die Maschine MK1 und legt den Editor Re:Edit MK1 mit auf den Rechner.
 #
 # - Von Hand: Reiter "Actions" -> "release" -> "Run workflow": baut und legt die Dateien als Artefakte ab.
-# - Push eines Tags v* (z. B. v1.0.0-beta2): baut zusaetzlich einen Release-ENTWURF (draft, pre-release) mit den
+# - Push eines Tags v* (z. B. v1.0.0-beta3): baut zusaetzlich einen Release-ENTWURF (draft, pre-release) mit den
 #   Dateien und SHA256SUMS.txt. Veroeffentlicht wird er erst von Hand auf GitHub.
 # Die Programme enthalten keine Firmware von Native Instruments (Pruefung in installer/build_programs.py).
 name: release
@@ -37,7 +37,7 @@ jobs:
           $p = Start-Process $exe.FullName -ArgumentList "--cli","check","--lang","en" -Wait -PassThru
           $log = Get-Content "$env:TEMP\ReConnect-MK1-Installer.log" -Raw
           $log
-          if ($log -notmatch "installer 1.0 Beta 2") { throw "Installer startet nicht" }
+          if ($log -notmatch "installer 1.0 Beta 3") { throw "Installer startet nicht" }
           if ($log -match "Traceback") { throw "Absturz im Installer" }
           $p = Start-Process $exe.FullName -ArgumentList "--cli","reedit","--lang","en" -Wait -PassThru
           Get-Content "$env:TEMP\ReConnect-MK1-Installer.log"
@@ -101,7 +101,7 @@ jobs:
           "$PY" -I -B "$I/Resources/app/installer/run_installer.py" --cli check --lang en > out.txt 2>&1
           set -e
           cat out.txt
-          grep -q "installer 1.0 Beta 2" out.txt
+          grep -q "installer 1.0 Beta 3" out.txt
           if grep -q "Traceback" out.txt; then echo "Absturz im Installer"; exit 1; fi
           "$E/Resources/python-$(uname -m)/bin/python3.12" -I -B "$E/Resources/app/tools/reedit/reedit.py" --kein-browser --port 8766 > reedit.txt 2>&1 &
           P=$!
@@ -149,8 +149,8 @@ jobs:
         run: python installer/make_release.py --from artifacts --require windows --require dmg
       - uses: softprops/action-gh-release@v2
         with:
-          name: "Maschine MK1 - Re:Connect 1.0 Beta 2"
-          body_path: installer/release_notes_1.0.0-beta2.md
+          name: "Maschine MK1 - Re:Connect 1.0 Beta 3"
+          body_path: installer/release_notes_1.0.0-beta3.md
           draft: true
           prerelease: true
           fail_on_unmatched_files: true
